@@ -5760,3 +5760,9 @@ body.hud-enabled .footer-link::after {
  .projects-carousel .projects-grid { touch-action:pan-y; }
  .connect-section:before { animation:none; opacity:.24; }
 }
+
+.skill-universe-core strong { color:#faf8f4; }
+.skill-orbit span b { display:block; font-weight:600; animation:counterOrbit 30s linear infinite; }
+.skill-orbit-b span b { animation-duration:23s; animation-direction:reverse; }
+@keyframes counterOrbit { to { transform:rotate(-360deg); } }
+.neural-core strong { color:#faf8f4; }
