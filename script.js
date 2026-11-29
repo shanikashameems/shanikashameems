@@ -102,6 +102,8 @@ document.addEventListener("DOMContentLoaded", () => {
             initGSAPScrollTrigger();
             initKineticHeadingRolls();
             initMagneticButtons();
+            initCylinderCarousel();
+            initGenieScroll();
             initTaglineChanger();
             initHeroLetter3DParallax();
             initPremiumCardMechanics();
@@ -2472,6 +2474,257 @@ document.addEventListener("DOMContentLoaded", () => {
                 ease: "power3.out",
                 duration: 0.6,
                 overwrite: "auto"
+            });
+        });
+    }
+
+    /* ============================================================
+       CYLINDER CAROUSEL — Projects
+       ============================================================ */
+    function initCylinderCarousel() {
+        const track = document.getElementById("cylinderTrack");
+        if (!track) return;
+
+        const cards = Array.from(track.querySelectorAll(".cyl-card"));
+        const N = cards.length;
+        if (!N) return;
+
+        let radius = window.innerWidth < 768 ? 330 : 540;
+        const angleStep = 360 / N;
+        let currentAngle = 0;
+        let targetAngle = 0;
+        const autoRotateSpeed = 0.22;
+        let isAutoRotating = true;
+        let isDragging = false;
+        let didDrag = false;
+        let dragStartX = 0;
+        let dragStartAngle = 0;
+        let activeCard = null;
+        let resumeTimer = null;
+
+        const overlay = document.getElementById("cylOverlay");
+        const detailPanel = document.getElementById("cylDetailPanel");
+        const dots = document.querySelectorAll(".cyl-dot");
+
+        window.addEventListener("resize", () => {
+            radius = window.innerWidth < 768 ? 330 : 540;
+        });
+
+        function setTrackAngle(angle) {
+            track.style.transform = `rotateY(${angle}deg)`;
+
+            const normalizedAngle = (((-angle) % 360) + 360) % 360;
+            const frontIndex = Math.round(normalizedAngle / angleStep) % N;
+
+            cards.forEach((card, i) => {
+                const diff = Math.abs((i - frontIndex + N) % N);
+                const minDiff = Math.min(diff, N - diff);
+                const brightness = minDiff === 0 ? 1 : minDiff === 1 ? 0.78 : 0.48;
+                const scale = minDiff === 0 ? 1 : minDiff === 1 ? 0.9 : 0.78;
+
+                const baseAngle = i * angleStep;
+                const rad = (baseAngle * Math.PI) / 180;
+                const x = Math.sin(rad) * radius;
+                const z = Math.cos(rad) * radius - radius;
+
+                card.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${baseAngle}deg) scale(${scale})`;
+                card.style.filter = `brightness(${brightness})`;
+                card.style.zIndex = minDiff === 0 ? "10" : minDiff === 1 ? "5" : "1";
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === frontIndex);
+            });
+        }
+
+        function animate() {
+            if (isAutoRotating && !isDragging && !activeCard) {
+                targetAngle += autoRotateSpeed;
+            }
+            currentAngle += (targetAngle - currentAngle) * 0.07;
+            setTrackAngle(currentAngle);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener("click", () => {
+                if (activeCard) return;
+                isAutoRotating = false;
+                targetAngle = -(i * angleStep);
+                while (targetAngle - currentAngle > 180) targetAngle -= 360;
+                while (currentAngle - targetAngle > 180) targetAngle += 360;
+                clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(() => {
+                    if (!activeCard) isAutoRotating = true;
+                }, 3000);
+            });
+        });
+
+        track.addEventListener("pointerdown", (e) => {
+            if (e.target.closest(".cyl-close-btn") || activeCard) return;
+            isDragging = true;
+            didDrag = false;
+            dragStartX = e.clientX;
+            dragStartAngle = targetAngle;
+            isAutoRotating = false;
+            clearTimeout(resumeTimer);
+        });
+
+        window.addEventListener("pointermove", (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - dragStartX;
+            if (Math.abs(dx) > 6) didDrag = true;
+            targetAngle = dragStartAngle + dx * 0.32;
+        });
+
+        window.addEventListener("pointerup", () => {
+            if (!isDragging) return;
+            isDragging = false;
+            if (didDrag) {
+                targetAngle = Math.round(targetAngle / angleStep) * angleStep;
+            }
+            clearTimeout(resumeTimer);
+            resumeTimer = setTimeout(() => {
+                if (!activeCard) isAutoRotating = true;
+            }, 3000);
+        });
+
+        function openCardDetail(card) {
+            const detailEl = card.querySelector(".cyl-card-detail");
+            if (!detailEl || !detailPanel || !overlay) return;
+
+            if (activeCard === card) {
+                closeDetail();
+                return;
+            }
+
+            activeCard = card;
+            isAutoRotating = false;
+            clearTimeout(resumeTimer);
+
+            const idx = parseInt(card.dataset.index || "0", 10);
+            targetAngle = -(idx * angleStep);
+            while (targetAngle - currentAngle > 180) targetAngle -= 360;
+            while (currentAngle - targetAngle > 180) targetAngle += 360;
+
+            const clone = detailEl.cloneNode(true);
+            detailPanel.innerHTML = "";
+            detailPanel.appendChild(clone);
+
+            const closeBtn = detailPanel.querySelector(".cyl-close-btn");
+            if (closeBtn) {
+                closeBtn.addEventListener("click", (ev) => {
+                    ev.stopPropagation();
+                    closeDetail();
+                });
+            }
+
+            overlay.classList.add("active");
+            detailPanel.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeDetail() {
+            if (!overlay || !detailPanel) return;
+            overlay.classList.remove("active");
+            detailPanel.classList.remove("active");
+            setTimeout(() => {
+                detailPanel.innerHTML = "";
+                activeCard = null;
+                isAutoRotating = true;
+                document.body.style.overflow = "";
+            }, 420);
+        }
+
+        if (overlay) overlay.addEventListener("click", closeDetail);
+        if (detailPanel) {
+            detailPanel.addEventListener("click", (e) => {
+                if (e.target.closest("a, button")) return;
+                closeDetail();
+            });
+        }
+
+        cards.forEach((card) => {
+            card.addEventListener("click", (e) => {
+                if (didDrag) return;
+                if (!e.target.closest(".cyl-close-btn")) {
+                    openCardDetail(card);
+                }
+            });
+        });
+    }
+
+    /* ============================================================
+       GENIE SCROLL — Experience Section
+       ============================================================ */
+    function initGenieScroll() {
+        const items = document.querySelectorAll(".genie-exp-item");
+        if (!items.length) return;
+
+        const revealItem = (item, delayMs) => {
+            if (!item.classList.contains("genie-hidden")) return;
+            setTimeout(() => {
+                item.classList.remove("genie-hidden");
+                if (window.gsap) {
+                    gsap.fromTo(
+                        item,
+                        { scaleX: 0.12, scaleY: 0.12, skewX: -6, opacity: 0, y: 60, transformOrigin: "left center" },
+                        { scaleX: 1, scaleY: 1, skewX: 0, opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.35)", transformOrigin: "left center", clearProps: "transform" }
+                    );
+                } else {
+                    item.style.transition = "transform 0.65s cubic-bezier(0.16,1,0.3,1), opacity 0.65s ease";
+                    item.style.transform = "scale(1) translateY(0)";
+                    item.style.opacity = "1";
+                }
+            }, delayMs);
+        };
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const item = entry.target;
+                        const index = parseInt(item.dataset.expIndex || "0", 10);
+                        revealItem(item, index * 120);
+                        observer.unobserve(item);
+                    }
+                });
+            },
+            { threshold: 0.08, rootMargin: "0px 0px 60px 0px" }
+        );
+
+        items.forEach((item) => {
+            item.classList.add("genie-hidden");
+            item.style.opacity = "0";
+            observer.observe(item);
+        });
+
+        // Safety net: never leave items hidden
+        setTimeout(() => {
+            items.forEach((item, idx) => {
+                if (item.classList.contains("genie-hidden")) {
+                    revealItem(item, idx * 80);
+                }
+            });
+        }, 2500);
+
+        items.forEach((item) => {
+            const front = item.querySelector(".genie-exp-front");
+            if (!front) return;
+            front.addEventListener("click", () => {
+                const isOpen = item.classList.contains("genie-open");
+                items.forEach((i) => i.classList.remove("genie-open"));
+                if (!isOpen) {
+                    item.classList.add("genie-open");
+                    if (window.gsap) {
+                        const card = item.querySelector(".genie-exp-card");
+                        if (card) {
+                            gsap.fromTo(card, { scaleX: 0.96 }, { scaleX: 1, duration: 0.45, ease: "elastic.out(1, 0.5)", clearProps: "transform" });
+                        }
+                    }
+                }
             });
         });
     }

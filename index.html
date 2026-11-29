@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -381,281 +381,237 @@
                 </div>
             </section>
 
-            <!-- 4. Projects Section (Featured Work) -->
+            <!-- 4. Projects Section (Cylinder Carousel) -->
             <section class="projects-section" id="projects">
-                <div class="container projects-container">
+                <div class="projects-cylinder-wrapper">
                     <div class="projects-header reveal-on-scroll">
-                        <div class="projects-title-wrapper">
-                            <h2 class="projects-section-title">Featured Work</h2>
-                        </div>
+                        <h2 class="projects-section-title">Featured Work</h2>
+                        <p class="cylinder-hint">Drag to rotate • Click to explore</p>
                     </div>
 
-                    <div class="projects-grid">
-                        <!-- Project 0: MunchVision (First Place) -->
-                        <div class="project-card" data-project-index="0">
-                            <div class="project-card-inner">
-                                <!-- Front of Card -->
-                                <div class="project-card-front">
-                                    <div class="project-image-wrapper">
-                                        <img src="assets/project_munchvision.png" alt="MunchVision" class="project-img">
-                                        <div class="project-glare"></div>
+                    <div class="cylinder-stage">
+                        <div class="cylinder-track" id="cylinderTrack">
+
+                            <!-- Card 0: MunchVision -->
+                            <div class="cyl-card" data-index="0">
+                                <div class="cyl-card-front">
+                                    <div class="cyl-img-wrap">
+                                        <img src="assets/project_munchvision.png" alt="MunchVision" class="cyl-img">
+                                        <div class="cyl-glare"></div>
                                     </div>
-                                    <div class="project-meta">
-                                        <span class="project-tags">NEXT.JS • REACT • TAILWIND • GEMINI API</span>
-                                        <h3 class="project-name">MUNCHVISION</h3>
-                                        <p class="project-card-summary">AI Calorie & Nutrition Vision Tracker</p>
+                                    <div class="cyl-meta">
+                                        <span class="cyl-tags">NEXT.JS • REACT • TAILWIND • GEMINI API</span>
+                                        <h3 class="cyl-name">MUNCHVISION</h3>
+                                        <p class="cyl-summary">AI Calorie &amp; Nutrition Vision Tracker</p>
+                                        <span class="cyl-click-hint">Click to explore →</span>
                                     </div>
                                 </div>
-                                <!-- Back of Card -->
-                                <div class="project-card-back">
-                                    <h3 class="back-title">MUNCHVISION</h3>
+                                <div class="cyl-card-detail">
+                                    <button class="cyl-close-btn" aria-label="Close">✕</button>
+                                    <h3 class="cyl-detail-title">MUNCHVISION</h3>
                                     <div class="back-divider"></div>
-                                    <p class="project-desc">An AI-powered web app that identifies meals and estimates calories from uploaded photos in real time.</p>
-                                    
-                                    <div class="project-back-grid">
-                                        <div class="project-back-tech">
+                                    <p class="cyl-detail-desc">An AI-powered web app that identifies meals and estimates calories from uploaded photos in real time.</p>
+                                    <div class="cyl-detail-grid">
+                                        <div>
                                             <span class="back-section-label">Core Tech</span>
                                             <ul class="tech-stack-list">
-                                                <li class="tech-stack-item"><strong>Next.js & React</strong> Full-stack framework shell</li>
-                                                <li class="tech-stack-item"><strong>Gemini API</strong> Multimodal vision analysis & calorie extraction</li>
+                                                <li class="tech-stack-item"><strong>Next.js &amp; React</strong> Full-stack framework shell</li>
+                                                <li class="tech-stack-item"><strong>Gemini API</strong> Multimodal vision analysis &amp; calorie extraction</li>
                                                 <li class="tech-stack-item"><strong>Tailwind CSS</strong> Modern UI design system</li>
                                             </ul>
                                         </div>
-                                        <div class="project-trade-offs">
-                                            <span class="back-section-label">Challenge & Trade-Offs</span>
+                                        <div>
+                                            <span class="back-section-label">Challenge &amp; Trade-Offs</span>
                                             <p class="trade-off-text"><strong>Challenge:</strong> Processing image tokens rapidly while preserving accurate prompt parsing for precise portion estimations.<br><strong>Trade-Off:</strong> Optimized image payloads prior to transmission, reducing API latency at minimal quality loss.</p>
                                         </div>
                                     </div>
-                                    
-                                    <div class="project-actions">
-                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-secondary magnetic">
-                                            <span>Explore Repo</span>
-                                        </a>
-                                        <a href="https://munchvision.vercel.app" target="_blank" class="project-link btn btn-primary magnetic">
-                                            <span>Live Sandbox</span>
-                                            <span class="btn-glow"></span>
-                                        </a>
+                                    <div class="project-actions" style="margin-top:16px">
+                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-secondary">Explore Repo</a>
+                                        <a href="https://munchvision.vercel.app" target="_blank" class="project-link btn btn-primary">Live Sandbox<span class="btn-glow"></span></a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Project 1: Sentinel AI -->
-                        <div class="project-card" data-project-index="1">
-                            <div class="project-card-inner">
-                                <!-- Front of Card -->
-                                <div class="project-card-front">
-                                    <div class="project-image-wrapper">
-                                        <img src="assets/project_sentinel.png" alt="Sentinel AI" class="project-img">
-                                        <div class="project-glare"></div>
+                            <!-- Card 1: Sentinel AI -->
+                            <div class="cyl-card" data-index="1">
+                                <div class="cyl-card-front">
+                                    <div class="cyl-img-wrap">
+                                        <img src="assets/project_sentinel.png" alt="Sentinel AI" class="cyl-img">
+                                        <div class="cyl-glare"></div>
                                     </div>
-                                    <div class="project-meta">
-                                        <span class="project-tags">REACT NATIVE • NODE.JS • SOCKET.IO • EXPO</span>
-                                        <h3 class="project-name">SENTINEL AI</h3>
-                                        <p class="project-card-summary">Privacy-first Real-Time Messaging</p>
+                                    <div class="cyl-meta">
+                                        <span class="cyl-tags">REACT NATIVE • NODE.JS • SOCKET.IO • EXPO</span>
+                                        <h3 class="cyl-name">SENTINEL AI</h3>
+                                        <p class="cyl-summary">Privacy-first Real-Time Messaging</p>
+                                        <span class="cyl-click-hint">Click to explore →</span>
                                     </div>
                                 </div>
-                                <!-- Back of Card -->
-                                <div class="project-card-back">
-                                    <h3 class="back-title">SENTINEL AI</h3>
+                                <div class="cyl-card-detail">
+                                    <button class="cyl-close-btn" aria-label="Close">✕</button>
+                                    <h3 class="cyl-detail-title">SENTINEL AI</h3>
                                     <div class="back-divider"></div>
-                                    <p class="project-desc">A secure messaging application built for private communication.</p>
-                                    
-                                    <div class="project-back-grid">
-                                        <div class="project-back-tech">
+                                    <p class="cyl-detail-desc">A secure messaging application built for private communication.</p>
+                                    <div class="cyl-detail-grid">
+                                        <div>
                                             <span class="back-section-label">Core Tech</span>
                                             <ul class="tech-stack-list">
-                                                <li class="tech-stack-item"><strong>React Native & Expo</strong> Cross-platform mobile shell</li>
+                                                <li class="tech-stack-item"><strong>React Native &amp; Expo</strong> Cross-platform mobile shell</li>
                                                 <li class="tech-stack-item"><strong>Socket.IO</strong> Real-time duplex event streaming</li>
-                                                <li class="tech-stack-item"><strong>Node.js & Express</strong> High-throughput message dispatch</li>
+                                                <li class="tech-stack-item"><strong>Node.js &amp; Express</strong> High-throughput message dispatch</li>
                                             </ul>
                                         </div>
-                                        <div class="project-trade-offs">
-                                            <span class="back-section-label">Challenge & Trade-Offs</span>
+                                        <div>
+                                            <span class="back-section-label">Challenge &amp; Trade-Offs</span>
                                             <p class="trade-off-text"><strong>Challenge:</strong> Preventing screenshot capture and leakage of local encryption handshake vectors.<br><strong>Trade-Off:</strong> Processed packets exclusively in transient memory, prioritizing database anonymity over long-term chat persistence.</p>
                                         </div>
                                     </div>
-                                    
-                                    <div class="project-actions">
-                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary magnetic">
-                                            <span>Explore Repo</span>
-                                            <span class="btn-glow"></span>
-                                        </a>
+                                    <div class="project-actions" style="margin-top:16px">
+                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary">Explore Repo<span class="btn-glow"></span></a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Project 2: LinkedIn AI Writer -->
-                        <div class="project-card" data-project-index="2">
-                            <div class="project-card-inner">
-                                <!-- Front of Card -->
-                                <div class="project-card-front">
-                                    <div class="project-image-wrapper">
-                                        <img src="assets/project_linkedin.png" alt="LinkedIn AI Writer" class="project-img">
-                                        <div class="project-glare"></div>
+                            <!-- Card 2: LinkedIn AI Writer -->
+                            <div class="cyl-card" data-index="2">
+                                <div class="cyl-card-front">
+                                    <div class="cyl-img-wrap">
+                                        <img src="assets/project_linkedin.png" alt="LinkedIn AI Writer" class="cyl-img">
+                                        <div class="cyl-glare"></div>
                                     </div>
-                                    <div class="project-meta">
-                                        <span class="project-tags">LANGCHAIN • LANGGRAPH • RAG • STREAMLIT</span>
-                                        <h3 class="project-name">LINKEDIN AI WRITER</h3>
-                                        <p class="project-card-summary">AI-Powered Content Generation</p>
+                                    <div class="cyl-meta">
+                                        <span class="cyl-tags">LANGCHAIN • LANGGRAPH • RAG • STREAMLIT</span>
+                                        <h3 class="cyl-name">LINKEDIN AI WRITER</h3>
+                                        <p class="cyl-summary">AI-Powered Content Generation</p>
+                                        <span class="cyl-click-hint">Click to explore →</span>
                                     </div>
                                 </div>
-                                <!-- Back of Card -->
-                                <div class="project-card-back">
-                                    <h3 class="back-title">LINKEDIN AI WRITER</h3>
+                                <div class="cyl-card-detail">
+                                    <button class="cyl-close-btn" aria-label="Close">✕</button>
+                                    <h3 class="cyl-detail-title">LINKEDIN AI WRITER</h3>
                                     <div class="back-divider"></div>
-                                    <p class="project-desc">An intelligent writing assistant that creates professional LinkedIn posts from simple ideas.</p>
-                                    
-                                    <div class="project-back-grid">
-                                        <div class="project-back-tech">
+                                    <p class="cyl-detail-desc">An intelligent writing assistant that creates professional LinkedIn posts from simple ideas.</p>
+                                    <div class="cyl-detail-grid">
+                                        <div>
                                             <span class="back-section-label">Core Tech</span>
                                             <ul class="tech-stack-list">
-                                                <li class="tech-stack-item"><strong>LangChain & LangGraph</strong> Multi-agent system routing</li>
+                                                <li class="tech-stack-item"><strong>LangChain &amp; LangGraph</strong> Multi-agent system routing</li>
                                                 <li class="tech-stack-item"><strong>RAG Vector Indexes</strong> Industry context retrieval</li>
                                                 <li class="tech-stack-item"><strong>Streamlit</strong> Responsive front-end workspace</li>
                                             </ul>
                                         </div>
-                                        <div class="project-trade-offs">
-                                            <span class="back-section-label">Challenge & Trade-Offs</span>
+                                        <div>
+                                            <span class="back-section-label">Challenge &amp; Trade-Offs</span>
                                             <p class="trade-off-text"><strong>Challenge:</strong> Generating high-engagement posts using recursive multi-agent workflows under tight latency constraints.<br><strong>Trade-Off:</strong> Bound sub-agents to strict localized context windows, speeding up text generation by 40%.</p>
                                         </div>
                                     </div>
-                                    
-                                    <div class="project-actions">
-                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-secondary magnetic">
-                                            <span>Explore Repo</span>
-                                        </a>
-                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary magnetic">
-                                            <span>Live Sandbox</span>
-                                            <span class="btn-glow"></span>
-                                        </a>
+                                    <div class="project-actions" style="margin-top:16px">
+                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-secondary">Explore Repo</a>
+                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary">Live Sandbox<span class="btn-glow"></span></a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Project 3: AI Background Remover -->
-                        <div class="project-card" data-project-index="3">
-                            <div class="project-card-inner">
-                                <!-- Front of Card -->
-                                <div class="project-card-front">
-                                    <div class="project-image-wrapper">
-                                        <img src="assets/project_bgremover.png" alt="AI Background Remover" class="project-img">
-                                        <div class="project-glare"></div>
+                            <!-- Card 3: AI Background Remover -->
+                            <div class="cyl-card" data-index="3">
+                                <div class="cyl-card-front">
+                                    <div class="cyl-img-wrap">
+                                        <img src="assets/project_bgremover.png" alt="AI Background Remover" class="cyl-img">
+                                        <div class="cyl-glare"></div>
                                     </div>
-                                    <div class="project-meta">
-                                        <span class="project-tags">PYTHON • PYTORCH • SAM • FASTAPI</span>
-                                        <h3 class="project-name">AI BACKGROUND REMOVER</h3>
-                                        <p class="project-card-summary">AI Image Segmentation</p>
+                                    <div class="cyl-meta">
+                                        <span class="cyl-tags">PYTHON • PYTORCH • SAM • FASTAPI</span>
+                                        <h3 class="cyl-name">AI BACKGROUND REMOVER</h3>
+                                        <p class="cyl-summary">AI Image Segmentation</p>
+                                        <span class="cyl-click-hint">Click to explore →</span>
                                     </div>
                                 </div>
-                                <!-- Back of Card -->
-                                <div class="project-card-back">
-                                    <h3 class="back-title">BACKGROUND REMOVER</h3>
+                                <div class="cyl-card-detail">
+                                    <button class="cyl-close-btn" aria-label="Close">✕</button>
+                                    <h3 class="cyl-detail-title">BACKGROUND REMOVER</h3>
                                     <div class="back-divider"></div>
-                                    <p class="project-desc">Automatically removes image backgrounds using deep learning segmentation models.</p>
-                                    
-                                    <div class="project-back-grid">
-                                        <div class="project-back-tech">
+                                    <p class="cyl-detail-desc">Automatically removes image backgrounds using deep learning segmentation models.</p>
+                                    <div class="cyl-detail-grid">
+                                        <div>
                                             <span class="back-section-label">Core Tech</span>
                                             <ul class="tech-stack-list">
-                                                <li class="tech-stack-item"><strong>PyTorch & SAM</strong> Segment Anything AI model execution</li>
+                                                <li class="tech-stack-item"><strong>PyTorch &amp; SAM</strong> Segment Anything AI model execution</li>
                                                 <li class="tech-stack-item"><strong>FastAPI</strong> Async background task image endpoint</li>
                                                 <li class="tech-stack-item"><strong>Python Pillow</strong> Real-time alpha layer compositing</li>
                                             </ul>
                                         </div>
-                                        <div class="project-trade-offs">
-                                            <span class="back-section-label">Challenge & Trade-Offs</span>
+                                        <div>
+                                            <span class="back-section-label">Challenge &amp; Trade-Offs</span>
                                             <p class="trade-off-text"><strong>Challenge:</strong> Processing memory-heavy segmentation model tensors on standard, non-GPU hosting environments.<br><strong>Trade-Off:</strong> Offloaded segment tasks to an asynchronous queue, trading 1.2s delay to prevent request thread blocks.</p>
                                         </div>
                                     </div>
-                                    
-                                    <div class="project-actions">
-                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-secondary magnetic">
-                                            <span>Explore Repo</span>
-                                        </a>
-                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary magnetic">
-                                            <span>Live Sandbox</span>
-                                            <span class="btn-glow"></span>
-                                        </a>
+                                    <div class="project-actions" style="margin-top:16px">
+                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-secondary">Explore Repo</a>
+                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary">Live Sandbox<span class="btn-glow"></span></a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Project 4: QR Studio -->
-                        <div class="project-card" data-project-index="4">
-                            <div class="project-card-inner">
-                                <!-- Front of Card -->
-                                <div class="project-card-front">
-                                    <div class="project-image-wrapper">
-                                        <img src="assets/project_qrcode.png" alt="QR Studio" class="project-img">
-                                        <div class="project-glare"></div>
+                            <!-- Card 4: QR Studio -->
+                            <div class="cyl-card" data-index="4">
+                                <div class="cyl-card-front">
+                                    <div class="cyl-img-wrap">
+                                        <img src="assets/project_qrcode.png" alt="QR Studio" class="cyl-img">
+                                        <div class="cyl-glare"></div>
                                     </div>
-                                    <div class="project-meta">
-                                        <span class="project-tags">HTML • CSS • JAVASCRIPT • QR API</span>
-                                        <h3 class="project-name">QR STUDIO</h3>
-                                        <p class="project-card-summary">Instant QR Generation</p>
+                                    <div class="cyl-meta">
+                                        <span class="cyl-tags">HTML • CSS • JAVASCRIPT • QR API</span>
+                                        <h3 class="cyl-name">QR STUDIO</h3>
+                                        <p class="cyl-summary">Instant QR Generation</p>
+                                        <span class="cyl-click-hint">Click to explore →</span>
                                     </div>
                                 </div>
-                                <!-- Back of Card -->
-                                <div class="project-card-back">
-                                    <h3 class="back-title">QR STUDIO</h3>
+                                <div class="cyl-card-detail">
+                                    <button class="cyl-close-btn" aria-label="Close">✕</button>
+                                    <h3 class="cyl-detail-title">QR STUDIO</h3>
                                     <div class="back-divider"></div>
-                                    <p class="project-desc">A lightweight web application for creating custom QR codes instantly.</p>
-                                    
-                                    <div class="project-back-grid">
-                                        <div class="project-back-tech">
+                                    <p class="cyl-detail-desc">A lightweight web application for creating custom QR codes instantly.</p>
+                                    <div class="cyl-detail-grid">
+                                        <div>
                                             <span class="back-section-label">Core Tech</span>
                                             <ul class="tech-stack-list">
-                                                <li class="tech-stack-item"><strong>HTML5 & CSS3</strong> Responsive grid layout</li>
-                                                <li class="tech-stack-item"><strong>Vanilla JavaScript</strong> Client-side events & state</li>
+                                                <li class="tech-stack-item"><strong>HTML5 &amp; CSS3</strong> Responsive grid layout</li>
+                                                <li class="tech-stack-item"><strong>Vanilla JavaScript</strong> Client-side events &amp; state</li>
                                                 <li class="tech-stack-item"><strong>QR Canvas Engine</strong> Client vector path plotting</li>
                                             </ul>
                                         </div>
-                                        <div class="project-trade-offs">
-                                            <span class="back-section-label">Challenge & Trade-Offs</span>
+                                        <div>
+                                            <span class="back-section-label">Challenge &amp; Trade-Offs</span>
                                             <p class="trade-off-text"><strong>Challenge:</strong> Guaranteeing high-contrast scannability under dark-mode filters and low-lux camera environments.<br><strong>Trade-Off:</strong> Locked color inputs to mathematically contrast-safe hex pairings, restricting custom color palettes.</p>
                                         </div>
                                     </div>
-                                    
-                                    <div class="project-actions">
-                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-secondary magnetic">
-                                            <span>Explore Repo</span>
-                                        </a>
-                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary magnetic">
-                                            <span>Live Sandbox</span>
-                                            <span class="btn-glow"></span>
-                                        </a>
+                                    <div class="project-actions" style="margin-top:16px">
+                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-secondary">Explore Repo</a>
+                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary">Live Sandbox<span class="btn-glow"></span></a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Project 5: File Morpher -->
-                        <div class="project-card" data-project-index="5">
-                            <div class="project-card-inner">
-                                <!-- Front of Card -->
-                                <div class="project-card-front">
-                                    <div class="project-image-wrapper">
-                                        <img src="assets/project_file_morpher.png" alt="File Morpher" class="project-img">
-                                        <div class="project-glare"></div>
+                            <!-- Card 5: File Morpher -->
+                            <div class="cyl-card" data-index="5">
+                                <div class="cyl-card-front">
+                                    <div class="cyl-img-wrap">
+                                        <img src="assets/project_file_morpher.png" alt="File Morpher" class="cyl-img">
+                                        <div class="cyl-glare"></div>
                                     </div>
-                                    <div class="project-meta">
-                                        <span class="project-tags">PYTHON • STREAMLIT • PILLOW • PYPDF</span>
-                                        <h3 class="project-name">FILE MORPHER</h3>
-                                        <p class="project-card-summary">Universal File Converter</p>
+                                    <div class="cyl-meta">
+                                        <span class="cyl-tags">PYTHON • STREAMLIT • PILLOW • PYPDF</span>
+                                        <h3 class="cyl-name">FILE MORPHER</h3>
+                                        <p class="cyl-summary">Universal File Converter</p>
+                                        <span class="cyl-click-hint">Click to explore →</span>
                                     </div>
                                 </div>
-                                <!-- Back of Card -->
-                                <div class="project-card-back">
-                                    <h3 class="back-title">FILE MORPHER</h3>
+                                <div class="cyl-card-detail">
+                                    <button class="cyl-close-btn" aria-label="Close">✕</button>
+                                    <h3 class="cyl-detail-title">FILE MORPHER</h3>
                                     <div class="back-divider"></div>
-                                    <p class="project-desc">A web application that converts files between multiple formats through a simple interface.</p>
-                                    
-                                    <div class="project-back-grid">
-                                        <div class="project-back-tech">
+                                    <p class="cyl-detail-desc">A web application that converts files between multiple formats through a simple interface.</p>
+                                    <div class="cyl-detail-grid">
+                                        <div>
                                             <span class="back-section-label">Core Tech</span>
                                             <ul class="tech-stack-list">
                                                 <li class="tech-stack-item"><strong>Python Pillow</strong> Multi-format raster converters</li>
@@ -663,185 +619,182 @@
                                                 <li class="tech-stack-item"><strong>Streamlit workspace</strong> Interactive user buffer control</li>
                                             </ul>
                                         </div>
-                                        <div class="project-trade-offs">
-                                            <span class="back-section-label">Challenge & Trade-Offs</span>
+                                        <div>
+                                            <span class="back-section-label">Challenge &amp; Trade-Offs</span>
                                             <p class="trade-off-text"><strong>Challenge:</strong> Mitigating RAM allocation spikes during simultaneous large-batch image and document parsing.<br><strong>Trade-Off:</strong> Implemented linear file stream buffering, capping active worker RAM to 128MB at a 15% execution latency cost.</p>
                                         </div>
                                     </div>
-                                    
-                                    <div class="project-actions">
-                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary magnetic">
-                                            <span>Explore Repo</span>
-                                            <span class="btn-glow"></span>
-                                        </a>
+                                    <div class="project-actions" style="margin-top:16px">
+                                        <a href="https://github.com/shanikashameems" target="_blank" class="project-link btn btn-primary">Explore Repo<span class="btn-glow"></span></a>
                                     </div>
                                 </div>
                             </div>
+
+                        </div><!-- end cylinder-track -->
+
+                        <!-- Cylinder navigation dots -->
+                        <div class="cyl-nav-dots" id="cylNavDots">
+                            <button class="cyl-dot active" data-goto="0"></button>
+                            <button class="cyl-dot" data-goto="1"></button>
+                            <button class="cyl-dot" data-goto="2"></button>
+                            <button class="cyl-dot" data-goto="3"></button>
+                            <button class="cyl-dot" data-goto="4"></button>
+                            <button class="cyl-dot" data-goto="5"></button>
                         </div>
-                    </div>
+
+                        <!-- Overlay backdrop for expanded detail -->
+                        <div class="cyl-overlay" id="cylOverlay"></div>
+
+                        <!-- Expanded detail panel -->
+                        <div class="cyl-detail-panel" id="cylDetailPanel"></div>
+
+                    </div><!-- end cylinder-stage -->
                 </div>
             </section>
 
             <!-- 5. Experience Section -->
+            <!-- 5. Experience Section (Genie Scroll) -->
             <section class="experience-section" id="experience">
                 <div class="container">
                     <h2 class="section-title reveal-on-scroll">PROFESSIONAL EXPERIENCE</h2>
                     <p class="section-desc reveal-on-scroll">A journey of continuous learning, innovation, and industry contribution.</p>
-                    
-                    <div class="timeline">
-                        <!-- Experience Item 0: Noobtron Solutions -->
-                        <div class="timeline-item">
-                            <div class="experience-card-3d" data-exp-id="4">
-                                <div class="experience-card-inner">
-                                    <!-- Front Face -->
-                                    <div class="experience-card-front">
-                                        <div class="exp-badge">Jul 2026 • Present</div>
-                                        <div class="exp-meta">
-                                            <span class="exp-role">AI Developer Intern</span>
-                                            <span class="exp-org">Noobtron Solutions Pvt Ltd</span>
-                                        </div>
-                                        <p class="exp-short">"Pioneering intelligent software solutions."</p>
+
+                    <div class="genie-exp-track" id="genieExpTrack">
+
+                        <!-- Exp 0: Noobtron -->
+                        <div class="genie-exp-item" data-exp-index="0">
+                            <div class="genie-exp-card">
+                                <div class="genie-exp-front">
+                                    <div class="exp-badge">Jul 2026 • Present</div>
+                                    <div class="exp-meta">
+                                        <span class="exp-role">AI Developer Intern</span>
+                                        <span class="exp-org">Noobtron Solutions Pvt Ltd</span>
                                     </div>
-                                    <!-- Back Face -->
-                                    <div class="experience-card-back">
-                                        <h3 class="exp-role-back">AI Developer Intern</h3>
-                                        <div class="back-divider"></div>
-                                        <p class="exp-detailed">At Noobtron Solutions, I build AI integrations, orchestrate LLM workflows, and optimize backend pipelines to deliver intelligent, scalable software solutions.</p>
-                                        
-                                        <div class="exp-back-highlights">
-                                            <span class="feat-header">Highlights:</span>
-                                            <ul class="exp-highlights-list">
-                                                <li>Built agentic AI workflows</li>
-                                                <li>Integrated RAG pipelines</li>
-                                                <li>Designed backend API nodes</li>
-                                                <li>Optimized LLM responses</li>
-                                            </ul>
-                                        </div>
-                                        
-                                        <div class="exp-tech-row">
-                                            <span class="tech-row-label">Tech & Tools:</span>
-                                            <p class="tech-row-values">Python • LangChain • FastAPI • LLMs • RAG • Git</p>
-                                        </div>
+                                    <p class="exp-short">"Pioneering intelligent software solutions."</p>
+                                    <span class="genie-hint">Click to expand</span>
+                                </div>
+                                <div class="genie-exp-expanded">
+                                    <h3 class="exp-role-back">AI Developer Intern</h3>
+                                    <div class="back-divider"></div>
+                                    <p class="exp-detailed">At Noobtron Solutions, I build AI integrations, orchestrate LLM workflows, and optimize backend pipelines to deliver intelligent, scalable software solutions.</p>
+                                    <div class="exp-back-highlights">
+                                        <span class="feat-header">Highlights:</span>
+                                        <ul class="exp-highlights-list">
+                                            <li>Built agentic AI workflows</li>
+                                            <li>Integrated RAG pipelines</li>
+                                            <li>Designed backend API nodes</li>
+                                            <li>Optimized LLM responses</li>
+                                        </ul>
+                                    </div>
+                                    <div class="exp-tech-row">
+                                        <span class="tech-row-label">Tech &amp; Tools:</span>
+                                        <p class="tech-row-values">Python • LangChain • FastAPI • LLMs • RAG • Git</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Experience Item 1: ByteTree -->
-                        <div class="timeline-item">
-                            <div class="experience-card-3d" data-exp-id="1">
-                                <div class="experience-card-inner">
-                                    <!-- Front Face -->
-                                    <div class="experience-card-front">
-                                        <div class="exp-badge">Mar 2025 • Present</div>
-                                        <div class="exp-meta">
-                                            <span class="exp-role">Python Tutor & Developer</span>
-                                            <span class="exp-org">ByteTree</span>
-                                        </div>
-                                        <p class="exp-short">"Teaching. Building. Innovating."</p>
+                        <!-- Exp 1: ByteTree -->
+                        <div class="genie-exp-item" data-exp-index="1">
+                            <div class="genie-exp-card">
+                                <div class="genie-exp-front">
+                                    <div class="exp-badge">Mar 2025 • Present</div>
+                                    <div class="exp-meta">
+                                        <span class="exp-role">Python Tutor &amp; Developer</span>
+                                        <span class="exp-org">ByteTree</span>
                                     </div>
-                                    <!-- Back Face -->
-                                    <div class="experience-card-back">
-                                        <h3 class="exp-role-back">Python Tutor & Developer</h3>
-                                        <div class="back-divider"></div>
-                                        <p class="exp-detailed">At ByteTree, I design and deliver industry-focused courses in Python, AI, and Machine Learning while developing practical learning resources and mentoring students through real-world projects.</p>
-                                        
-                                        <div class="exp-back-highlights">
-                                            <span class="feat-header">Highlights:</span>
-                                            <ul class="exp-highlights-list">
-                                                <li>Designed AI & Python curriculum</li>
-                                                <li>Mentored 200+ learners</li>
-                                                <li>Built hands-on coding projects</li>
-                                                <li>Simplified complex AI concepts</li>
-                                            </ul>
-                                        </div>
-                                        
-                                        <div class="exp-tech-row">
-                                            <span class="tech-row-label">Tech & Tools:</span>
-                                            <p class="tech-row-values">Python • AI • Machine Learning • Teaching • Curriculum Design</p>
-                                        </div>
+                                    <p class="exp-short">"Teaching. Building. Innovating."</p>
+                                    <span class="genie-hint">Click to expand</span>
+                                </div>
+                                <div class="genie-exp-expanded">
+                                    <h3 class="exp-role-back">Python Tutor &amp; Developer</h3>
+                                    <div class="back-divider"></div>
+                                    <p class="exp-detailed">At ByteTree, I design and deliver industry-focused courses in Python, AI, and Machine Learning while developing practical learning resources and mentoring students through real-world projects.</p>
+                                    <div class="exp-back-highlights">
+                                        <span class="feat-header">Highlights:</span>
+                                        <ul class="exp-highlights-list">
+                                            <li>Designed AI &amp; Python curriculum</li>
+                                            <li>Mentored 200+ learners</li>
+                                            <li>Built hands-on coding projects</li>
+                                            <li>Simplified complex AI concepts</li>
+                                        </ul>
+                                    </div>
+                                    <div class="exp-tech-row">
+                                        <span class="tech-row-label">Tech &amp; Tools:</span>
+                                        <p class="tech-row-values">Python • AI • Machine Learning • Teaching • Curriculum Design</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Experience Item 2: AceWix -->
-                        <div class="timeline-item">
-                            <div class="experience-card-3d" data-exp-id="2">
-                                <div class="experience-card-inner">
-                                    <!-- Front Face -->
-                                    <div class="experience-card-front">
-                                        <div class="exp-badge">Jul 2025 • Nov 2025</div>
-                                        <div class="exp-meta">
-                                            <span class="exp-role">Mobile App Developer Intern</span>
-                                            <span class="exp-org">AceWix</span>
-                                        </div>
-                                        <p class="exp-short">"Building mobile experiences."</p>
+                        <!-- Exp 2: AceWix -->
+                        <div class="genie-exp-item" data-exp-index="2">
+                            <div class="genie-exp-card">
+                                <div class="genie-exp-front">
+                                    <div class="exp-badge">Jul 2025 • Nov 2025</div>
+                                    <div class="exp-meta">
+                                        <span class="exp-role">Mobile App Developer Intern</span>
+                                        <span class="exp-org">AceWix</span>
                                     </div>
-                                    <!-- Back Face -->
-                                    <div class="experience-card-back">
-                                        <h3 class="exp-role-back">Mobile App Developer Intern</h3>
-                                        <div class="back-divider"></div>
-                                        <p class="exp-detailed">Contributed to cross-platform mobile application development using modern frameworks while working in an agile development environment.</p>
-                                        
-                                        <div class="exp-back-highlights">
-                                            <span class="feat-header">Highlights:</span>
-                                            <ul class="exp-highlights-list">
-                                                <li>Developed application features</li>
-                                                <li>Fixed bugs and optimized performance</li>
-                                                <li>Worked with React Native & Expo</li>
-                                                <li>Followed real-world development workflows</li>
-                                            </ul>
-                                        </div>
-                                        
-                                        <div class="exp-tech-row">
-                                            <span class="tech-row-label">Tech & Tools:</span>
-                                            <p class="tech-row-values">React Native • Expo • TypeScript • Git</p>
-                                        </div>
+                                    <p class="exp-short">"Building mobile experiences."</p>
+                                    <span class="genie-hint">Click to expand</span>
+                                </div>
+                                <div class="genie-exp-expanded">
+                                    <h3 class="exp-role-back">Mobile App Developer Intern</h3>
+                                    <div class="back-divider"></div>
+                                    <p class="exp-detailed">Contributed to cross-platform mobile application development using modern frameworks while working in an agile development environment.</p>
+                                    <div class="exp-back-highlights">
+                                        <span class="feat-header">Highlights:</span>
+                                        <ul class="exp-highlights-list">
+                                            <li>Developed application features</li>
+                                            <li>Fixed bugs and optimized performance</li>
+                                            <li>Worked with React Native &amp; Expo</li>
+                                            <li>Followed real-world development workflows</li>
+                                        </ul>
+                                    </div>
+                                    <div class="exp-tech-row">
+                                        <span class="tech-row-label">Tech &amp; Tools:</span>
+                                        <p class="tech-row-values">React Native • Expo • TypeScript • Git</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Experience Item 3: Feather Softwares -->
-                        <div class="timeline-item">
-                            <div class="experience-card-3d" data-exp-id="3">
-                                <div class="experience-card-inner">
-                                    <!-- Front Face -->
-                                    <div class="experience-card-front">
-                                        <div class="exp-badge">Jan 2025 • Feb 2025</div>
-                                        <div class="exp-meta">
-                                            <span class="exp-role">Machine Learning Intern</span>
-                                            <span class="exp-org">Feather Softwares</span>
-                                        </div>
-                                        <p class="exp-short">"Turning data into insights."</p>
+                        <!-- Exp 3: Feather Softwares -->
+                        <div class="genie-exp-item" data-exp-index="3">
+                            <div class="genie-exp-card">
+                                <div class="genie-exp-front">
+                                    <div class="exp-badge">Jan 2025 • Feb 2025</div>
+                                    <div class="exp-meta">
+                                        <span class="exp-role">Machine Learning Intern</span>
+                                        <span class="exp-org">Feather Softwares</span>
                                     </div>
-                                    <!-- Back Face -->
-                                    <div class="experience-card-back">
-                                        <h3 class="exp-role-back">Machine Learning Intern</h3>
-                                        <div class="back-divider"></div>
-                                        <p class="exp-detailed">Worked on machine learning projects involving data preprocessing, visualization, model training, and performance evaluation using real-world datasets.</p>
-                                        
-                                        <div class="exp-back-highlights">
-                                            <span class="feat-header">Highlights:</span>
-                                            <ul class="exp-highlights-list">
-                                                <li>Data preprocessing</li>
-                                                <li>Model training</li>
-                                                <li>Data visualization</li>
-                                                <li>Predictive analytics</li>
-                                            </ul>
-                                        </div>
-                                        
-                                        <div class="exp-tech-row">
-                                            <span class="tech-row-label">Tech & Tools:</span>
-                                            <p class="tech-row-values">Python • Pandas • NumPy • Scikit-learn • Matplotlib</p>
-                                        </div>
+                                    <p class="exp-short">"Turning data into insights."</p>
+                                    <span class="genie-hint">Click to expand</span>
+                                </div>
+                                <div class="genie-exp-expanded">
+                                    <h3 class="exp-role-back">Machine Learning Intern</h3>
+                                    <div class="back-divider"></div>
+                                    <p class="exp-detailed">Worked on machine learning projects involving data preprocessing, visualization, model training, and performance evaluation using real-world datasets.</p>
+                                    <div class="exp-back-highlights">
+                                        <span class="feat-header">Highlights:</span>
+                                        <ul class="exp-highlights-list">
+                                            <li>Data preprocessing</li>
+                                            <li>Model training</li>
+                                            <li>Data visualization</li>
+                                            <li>Predictive analytics</li>
+                                        </ul>
+                                    </div>
+                                    <div class="exp-tech-row">
+                                        <span class="tech-row-label">Tech &amp; Tools:</span>
+                                        <p class="tech-row-values">Python • Pandas • NumPy • Scikit-learn • Matplotlib</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <p class="timeline-closing reveal-on-scroll" style="text-align: center; font-style: italic; font-size: 1.15rem; opacity: 0.8; margin-top: 40px;">Each experience has contributed to my growth as a developer, educator, and problem solver, shaping the skills and perspective I bring to every project.</p>
+
+                    </div><!-- end genie-exp-track -->
+                    <p class="timeline-closing reveal-on-scroll" style="text-align:center;font-style:italic;font-size:1.15rem;opacity:0.8;margin-top:40px;">Each experience has contributed to my growth as a developer, educator, and problem solver.</p>
                 </div>
             </section>
 

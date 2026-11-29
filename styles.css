@@ -5627,3 +5627,428 @@ body.hud-enabled .footer-link::after {
 }
 
 
+
+
+/* ============================================================
+   CYLINDER CAROUSEL — Projects Section
+   ============================================================ */
+.projects-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0 60px;
+    overflow: hidden;
+    position: relative;
+}
+
+.projects-cylinder-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.projects-header {
+    text-align: center;
+}
+
+.cylinder-hint {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: rgba(var(--accent-cyan-rgb, 56, 189, 248), 0.6);
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+/* Stage */
+.cylinder-stage {
+    width: 100%;
+    height: 480px;
+    perspective: 1200px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    margin-bottom: 24px;
+}
+
+/* Track — rotates in 3D around Y axis */
+.cylinder-track {
+    width: 300px;
+    height: 440px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: none;
+    will-change: transform;
+    cursor: grab;
+}
+
+.cylinder-track:active { cursor: grabbing; }
+
+/* Each card positioned around the cylinder */
+.cyl-card {
+    position: absolute;
+    top: 0; left: 0;
+    width: 300px;
+    height: 440px;
+    transform-style: preserve-3d;
+    border-radius: 20px;
+    overflow: visible;
+    cursor: pointer;
+    transition: filter 0.4s ease;
+    backface-visibility: visible;
+}
+
+.cyl-card .cyl-card-detail {
+    display: none;
+}
+
+#cylDetailPanel .cyl-card-detail {
+    display: block;
+}
+
+.cyl-card-front {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(16,16,24,0.95), rgba(10,10,16,0.98));
+    border: 1px solid rgba(56,123,246,0.25);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    backface-visibility: hidden;
+}
+
+.cyl-card:hover .cyl-card-front {
+    border-color: rgba(56,189,248,0.5);
+    box-shadow: 0 20px 80px rgba(56,189,248,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.cyl-img-wrap {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.cyl-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.cyl-card:hover .cyl-img { transform: scale(1.05); }
+
+.cyl-glare {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.cyl-meta {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.cyl-tags {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: rgba(56,189,248,0.7);
+    text-transform: uppercase;
+}
+
+.cyl-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #fff;
+    margin: 0;
+}
+
+.cyl-summary {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+    margin: 0;
+}
+
+.cyl-click-hint {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(56,189,248,0.5);
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(56,189,248,0.1);
+    transition: color 0.3s;
+}
+
+.cyl-card:hover .cyl-click-hint { color: rgba(56,189,248,0.9); }
+
+/* Nav dots */
+.cyl-nav-dots {
+    position: absolute;
+    bottom: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.cyl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.cyl-dot.active {
+    background: rgba(56,189,248,0.9);
+    transform: scale(1.4);
+}
+
+/* Overlay + expanded panel */
+.cyl-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.cyl-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Detail panel — slides up from bottom */
+.cyl-detail-panel {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%) translateY(100%);
+    width: min(680px, 95vw);
+    max-height: 80vh;
+    background: linear-gradient(145deg, rgba(14,14,24,0.98), rgba(10,10,20,0.99));
+    border: 1px solid rgba(56,189,248,0.3);
+    border-bottom: none;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -20px 80px rgba(56,189,248,0.1), 0 -4px 24px rgba(0,0,0,0.6);
+    z-index: 901;
+    padding: 40px 40px 60px;
+    overflow-y: auto;
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+
+.cyl-detail-panel.active {
+    transform: translateX(-50%) translateY(0);
+}
+
+.cyl-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    flex-shrink: 0;
+}
+
+.cyl-close-btn:hover {
+    background: rgba(56,189,248,0.2);
+    transform: rotate(90deg);
+}
+
+.cyl-detail-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fff;
+    margin: 0 0 12px;
+}
+
+.cyl-detail-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    margin: 12px 0 20px;
+}
+
+.cyl-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .cyl-detail-grid { grid-template-columns: 1fr; }
+    .cyl-detail-panel { padding: 30px 20px 50px; }
+}
+
+/* ============================================================
+   GENIE SCROLL — Experience Section
+   ============================================================ */
+.experience-section {
+    padding: 80px 0;
+    position: relative;
+}
+
+.genie-exp-track {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px;
+    margin: 48px auto 0;
+    position: relative;
+}
+
+/* Connecting line */
+.genie-exp-track::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, rgba(56,189,248,0.5), rgba(56,189,248,0.05));
+    z-index: 0;
+}
+
+.genie-exp-item {
+    position: relative;
+    z-index: 1;
+}
+
+/* Genie-scroll state: initially collapsed to a small dot */
+.genie-exp-item.genie-hidden {
+    transform: scale(0.2) translateY(60px);
+    opacity: 0;
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+.genie-exp-card {
+    margin-left: 60px;
+    background: linear-gradient(135deg, rgba(14,14,22,0.96), rgba(10,10,18,0.98));
+    border: 1px solid rgba(56,123,246,0.2);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.genie-exp-card:hover {
+    border-color: rgba(56,189,248,0.4);
+    box-shadow: 0 12px 48px rgba(56,189,248,0.1);
+}
+
+/* Dot indicator on the line */
+.genie-exp-item::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 24px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(10,10,16,1);
+    border: 2px solid rgba(56,189,248,0.6);
+    box-shadow: 0 0 12px rgba(56,189,248,0.3);
+    z-index: 2;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.genie-exp-item.genie-open::before {
+    background: rgba(56,189,248,0.8);
+    box-shadow: 0 0 20px rgba(56,189,248,0.6);
+}
+
+/* Front face (always visible) */
+.genie-exp-front {
+    padding: 20px 24px;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    transition: background 0.3s;
+}
+
+.genie-exp-front:hover { background: rgba(56,189,248,0.04); }
+
+.genie-exp-front .exp-badge {
+    grid-column: 1 / -1;
+    margin-bottom: -8px;
+}
+
+.genie-exp-front .exp-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.genie-hint {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(56,189,248,0.4);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.3s;
+}
+
+.genie-exp-front:hover .genie-hint { color: rgba(56,189,248,0.8); }
+
+/* Expanded content — hidden by default via max-height */
+.genie-exp-expanded {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.16,1,0.3,1), padding 0.4s ease, opacity 0.4s ease;
+    opacity: 0;
+    padding: 0 24px;
+}
+
+.genie-exp-item.genie-open .genie-exp-expanded {
+    max-height: 500px;
+    opacity: 1;
+    padding: 0 24px 24px;
+}
+
+@media (max-width: 768px) {
+    .genie-exp-track::before { left: 16px; }
+    .genie-exp-item::before { left: 8px; top: 20px; }
+    .genie-exp-card { margin-left: 36px; }
+    .cyl-detail-panel { width: 100vw; border-radius: 20px 20px 0 0; }
+}
