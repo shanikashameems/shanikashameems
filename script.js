@@ -2749,42 +2749,52 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
-            // 2. Staggered 3D ScrollTrigger Pop-up per Experience card
+            // 2. Staggered 3D ScrollTrigger Pop-out from previous card
             items.forEach((item, index) => {
                 const card = item.querySelector(".genie-exp-card");
                 if (!card) return;
 
-                gsap.fromTo(
-                    card,
-                    {
-                        opacity: 0,
-                        y: 75,
-                        z: -130,
-                        rotateX: 28,
-                        rotateY: -8,
-                        scale: 0.86,
-                        transformPerspective: 1100,
-                        transformOrigin: "50% 80%"
+                // Ensure earlier cards sit on top while the next card is tucked behind them
+                item.style.zIndex = String(items.length - index);
+
+                const fromState =
+                    index === 0
+                        ? {
+                              opacity: 0,
+                              y: 45,
+                              z: -90,
+                              rotateX: 18,
+                              scale: 0.9,
+                              transformPerspective: 1100,
+                              transformOrigin: "50% 50%"
+                          }
+                        : {
+                              opacity: 0,
+                              y: -125,
+                              z: -110,
+                              rotateX: -18,
+                              scale: 0.86,
+                              transformPerspective: 1100,
+                              transformOrigin: "50% 0%"
+                          };
+
+                gsap.fromTo(card, fromState, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 86%",
+                        toggleActions: "play none none none",
+                        onEnter: () => item.classList.add("is-revealed")
                     },
-                    {
-                        scrollTrigger: {
-                            trigger: item,
-                            start: "top 86%",
-                            toggleActions: "play none none none",
-                            onEnter: () => item.classList.add("is-revealed")
-                        },
-                        opacity: 1,
-                        y: 0,
-                        z: 0,
-                        rotateX: 0,
-                        rotateY: 0,
-                        scale: 1,
-                        duration: 0.85,
-                        delay: (index % 4) * 0.08,
-                        ease: "back.out(1.45)",
-                        clearProps: "transform"
-                    }
-                );
+                    opacity: 1,
+                    y: 0,
+                    z: 0,
+                    rotateX: 0,
+                    scale: 1,
+                    duration: 0.85,
+                    delay: (index % 4) * 0.06,
+                    ease: "back.out(1.45)",
+                    clearProps: "transform"
+                });
             });
         } else {
             items.forEach((item) => item.classList.add("is-revealed"));
@@ -2854,6 +2864,142 @@ document.addEventListener("DOMContentLoaded", () => {
                         );
                     }
                 }
+            });
+        });
+    }
+
+    /* ============================================================
+       3D ANIMATED HYPERSPACE TUNNEL — Skills Section
+       ============================================================ */
+    function initHyperspaceSkillsTunnel() {
+        const skillsSection = document.getElementById("skills");
+        const portal = document.getElementById("hyperspacePortal");
+        const cards = Array.from(document.querySelectorAll("#hyperspaceSkillsGrid .skill-card-3d"));
+        const rings = Array.from(document.querySelectorAll("#tunnelRings .tunnel-ring"));
+        const streaksContainer = document.getElementById("tunnelStreaks");
+        const counterEl = document.getElementById("hsCounter");
+        const dots = Array.from(document.querySelectorAll("#hsDots .hs-dot"));
+
+        if (!skillsSection || !portal || !cards.length) return;
+
+        // Build radial starlight warp streaks
+        const streaks = [];
+        if (streaksContainer && !streaksContainer.children.length) {
+            const streakCount = 24;
+            for (let i = 0; i < streakCount; i++) {
+                const el = document.createElement("div");
+                el.className = "tunnel-streak";
+                const angle = (i / streakCount) * Math.PI * 2 + (i % 3) * 0.14;
+                const baseDist = 110 + (i % 4) * 55;
+                streaksContainer.appendChild(el);
+                streaks.push({ el, angle, baseDist, speedMul: 0.7 + (i % 5) * 0.18 });
+            }
+        }
+
+        const N = cards.length;
+        const zGap = 720;
+        const totalDepth = (N - 1) * zGap;
+        const ringDepth = 2400;
+        let tunnelST = null;
+
+        function renderTunnel(p) {
+            const travelZ = p * totalDepth;
+
+            // 1. Animate concentric 3D tunnel rings flying toward viewer
+            if (rings.length) {
+                const ringSpacing = ringDepth / rings.length;
+                const ringTravel = p * totalDepth * 1.15;
+                rings.forEach((ring, i) => {
+                    let z = ((i * ringSpacing + ringTravel) % ringDepth) - ringDepth + 350;
+                    const norm = (z + ringDepth - 350) / ringDepth; // 0 (far) -> 1 (near)
+                    const opacity = norm < 0.15 ? norm / 0.15 : norm > 0.85 ? (1 - norm) / 0.15 : 1;
+                    ring.style.transform = `translate(-50%, -50%) translateZ(${z.toFixed(1)}px)`;
+                    ring.style.opacity = (opacity * 0.58).toFixed(3);
+                });
+            }
+
+            // 2. Animate radial warp streaks
+            streaks.forEach((s, idx) => {
+                const cycle = ((p * 4.5 * s.speedMul + idx / streaks.length) % 1);
+                const dist = s.baseDist + cycle * 360;
+                const x = Math.cos(s.angle) * dist;
+                const y = Math.sin(s.angle) * dist * 0.72;
+                const deg = (s.angle * 180) / Math.PI + 90;
+                const op = cycle < 0.2 ? cycle / 0.2 : 1 - cycle;
+                const scaleY = 0.4 + cycle * 1.4;
+                s.el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg) scaleY(${scaleY.toFixed(2)})`;
+                s.el.style.opacity = (op * 0.55).toFixed(3);
+            });
+
+            // 3. Position the 7 Skill cards along Z-axis
+            let closestIdx = 0;
+            let closestAbs = Infinity;
+
+            cards.forEach((card, i) => {
+                const relZ = travelZ - i * zGap; // 0 = focal plane
+                const absZ = Math.abs(relZ);
+                if (absZ < closestAbs) {
+                    closestAbs = absZ;
+                    closestIdx = i;
+                }
+
+                let opacity = 0;
+                if (relZ <= 0) {
+                    // Approaching from deep in tunnel (-1450 -> 0)
+                    opacity = relZ < -1450 ? 0 : Math.min(1, 1 - Math.abs(relZ) / 1450);
+                } else {
+                    // Whooshing past camera (0 -> +360)
+                    opacity = relZ > 360 ? 0 : Math.max(0, 1 - relZ / 360);
+                }
+
+                const zPos = relZ > 0 ? relZ * 1.2 : relZ;
+                const xSpiral = relZ < 0 ? Math.sin(i * 1.35) * (-relZ * 0.075) : 0;
+                const yArc = relZ < 0 ? Math.cos(i * 1.1) * (-relZ * 0.025) : 0;
+                const blurPx = relZ < -260 ? Math.min(5, (-relZ - 260) / 220) : relZ > 160 ? Math.min(5, (relZ - 160) / 50) : 0;
+                const isFocal = absZ < zGap * 0.42;
+
+                card.classList.toggle("hs-active", isFocal);
+                card.style.opacity = opacity.toFixed(3);
+                card.style.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : "none";
+                card.style.zIndex = String(Math.round(50 - absZ / 40));
+                card.style.transform = `translate(-50%, -50%) translate3d(${xSpiral.toFixed(1)}px, ${yArc.toFixed(1)}px, ${zPos.toFixed(1)}px)`;
+            });
+
+            // 4. Update HUD counter & dots
+            const activeCard = cards[closestIdx];
+            const titleEl = activeCard ? activeCard.querySelector(".skill-title") : null;
+            const title = titleEl ? titleEl.textContent.trim().toUpperCase() : `SKILL ${closestIdx + 1}`;
+            if (counterEl) {
+                counterEl.textContent = `0${closestIdx + 1} / 0${N} • ${title}`;
+            }
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === closestIdx);
+            });
+        }
+
+        // Initial render at progress 0 so Skill 1 is crisp immediately
+        renderTunnel(0);
+
+        if (window.gsap && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+            tunnelST = ScrollTrigger.create({
+                trigger: skillsSection,
+                start: "top top",
+                end: "+=2800",
+                pin: true,
+                scrub: 0.7,
+                anticipatePin: 1,
+                onUpdate: (self) => renderTunnel(self.progress)
+            });
+        }
+
+        // Clickable HUD dots to warp directly to any skill
+        dots.forEach((dot, i) => {
+            dot.addEventListener("click", () => {
+                if (!tunnelST) return;
+                const targetP = N > 1 ? i / (N - 1) : 0;
+                const targetScroll = tunnelST.start + targetP * (tunnelST.end - tunnelST.start);
+                window.scrollTo({ top: targetScroll, behavior: "smooth" });
             });
         });
     }

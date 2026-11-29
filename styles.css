@@ -6153,3 +6153,270 @@ body.hud-enabled .footer-link::after {
         transform: translateZ(16px);
     }
 }
+
+/* ============================================================
+   EXPERIENCE — Highlighted Role & Duration + Stacked Pop-Out
+   ============================================================ */
+.genie-exp-front .exp-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(56, 123, 246, 0.14));
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    color: #7dd3fc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+    margin-bottom: 4px;
+}
+
+.genie-exp-front .exp-role {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.genie-exp-front .exp-org {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* ============================================================
+   SKILLS — 3D ANIMATED HYPERSPACE TUNNEL
+   ============================================================ */
+.skills-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 54px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hyperspace-portal {
+    position: relative;
+    width: 100%;
+    height: min(560px, 70vh);
+    margin-top: 24px;
+    border-radius: 28px;
+    background: radial-gradient(circle at 50% 48%, #0e1a33 0%, #060a14 55%, #020307 100%);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 28px 80px rgba(8, 12, 24, 0.34), inset 0 0 90px rgba(56, 189, 248, 0.08);
+    perspective: 950px;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+.hyperspace-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 48%, transparent 25%, rgba(2, 3, 8, 0.65) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tunnel-rings,
+.tunnel-streaks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    perspective: 950px;
+    z-index: 1;
+}
+
+.tunnel-ring {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: 560px;
+    height: 410px;
+    border-radius: 36px;
+    border: 1.5px solid rgba(56, 189, 248, 0.38);
+    box-shadow: 0 0 32px rgba(56, 189, 248, 0.14), inset 0 0 24px rgba(56, 123, 246, 0.1);
+    transform: translate(-50%, -50%) translateZ(-600px);
+    will-change: transform, opacity;
+}
+
+.tunnel-streak {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: 2px;
+    height: 70px;
+    background: linear-gradient(to bottom, transparent, rgba(125, 211, 252, 0.75), transparent);
+    border-radius: 2px;
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+.hyperspace-skills-grid {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    perspective: 950px;
+    pointer-events: none;
+    z-index: 10;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.hyperspace-skills-grid .skill-card-3d {
+    position: absolute !important;
+    left: 50%;
+    top: 46%;
+    width: min(370px, 86vw);
+    height: 330px !important;
+    margin: 0 !important;
+    transform-style: preserve-3d;
+    will-change: transform, opacity, filter;
+    pointer-events: none;
+}
+
+.hyperspace-skills-grid .skill-card-3d.hs-active {
+    pointer-events: auto;
+}
+
+.hyperspace-skills-grid .skill-card-3d .skill-card-front,
+.hyperspace-skills-grid .skill-card-3d .skill-card-back {
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 32px rgba(56, 189, 248, 0.15);
+}
+
+.hyperspace-skills-grid .skill-card-3d .skill-card-back {
+    overflow-y: auto;
+}
+
+/* Hyperspace HUD */
+.hyperspace-hud {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(8, 12, 22, 0.76);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    z-index: 30;
+    max-width: 94%;
+}
+
+.hs-counter {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #e0f2fe;
+    white-space: nowrap;
+}
+
+.hs-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hs-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.hs-dot.active {
+    background: #38bdf8;
+    transform: scale(1.45);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+
+.hs-prompt {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    color: rgba(56, 189, 248, 0.75);
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .hyperspace-portal { height: min(500px, 72vh); border-radius: 20px; }
+    .tunnel-ring { width: 320px; height: 280px; }
+    .hs-prompt { display: none; }
+    .hyperspace-hud { gap: 10px; padding: 8px 14px; }
+    .hyperspace-skills-grid .skill-card-3d { height: 315px !important; }
+}
+
+/* Skills use the same compact, multi-card presentation as certifications. */
+.skills-section .hyperspace-portal {
+    height: auto;
+    min-height: 0;
+    margin-top: 40px;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    perspective: none;
+    transform-style: flat;
+}
+
+.skills-section .hyperspace-vignette,
+.skills-section .tunnel-rings,
+.skills-section .tunnel-streaks,
+.skills-section .hyperspace-hud {
+    display: none;
+}
+
+.skills-section .hyperspace-skills-grid {
+    display: grid !important;
+    position: relative;
+    inset: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 15px;
+    margin: 0 !important;
+    padding: 0 !important;
+    perspective: 1500px;
+    pointer-events: auto;
+}
+
+.skills-section .hyperspace-skills-grid .skill-card-3d,
+.skills-section .hyperspace-skills-grid .skill-card-3d.hs-active {
+    position: relative !important;
+    inset: auto;
+    width: 100%;
+    height: 195px !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+    .skills-section .hyperspace-skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .skills-section .hyperspace-skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
