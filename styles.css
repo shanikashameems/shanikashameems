@@ -5637,8 +5637,10 @@ body.hud-enabled .footer-link::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 80px 0 60px;
-    overflow: hidden;
+    padding: 48px 0 48px;
+    background: transparent;
+    overflow-x: clip;
+    overflow-y: visible;
     position: relative;
 }
 
@@ -5650,7 +5652,7 @@ body.hud-enabled .footer-link::after {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 28px;
+    gap: 20px;
 }
 
 .projects-header {
@@ -5658,25 +5660,31 @@ body.hud-enabled .footer-link::after {
     padding: 0 24px;
 }
 
+.projects-header .projects-section-title {
+    font-size: clamp(3rem, 5.2vw, 4.8rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: #0a0a0c;
+}
+
 .cylinder-hint {
     font-size: 0.8rem;
     letter-spacing: 0.15em;
-    color: rgba(56, 189, 248, 0.65);
+    color: rgba(10, 10, 12, 0.55);
     margin-top: 8px;
     text-transform: uppercase;
 }
 
-/* Stage — full-width 3D horizontal card stream */
+/* Stage — full-width 3D horizontal card stream (no edge blur, no clipped shadow) */
 .cylinder-stage {
     width: 100%;
-    height: 470px;
+    height: 440px;
     perspective: 1100px;
     position: relative;
     display: flex;
     align-items: center;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    overflow: visible;
 }
 
 /* Track — continuous horizontal card train with clean spacing */
@@ -5725,7 +5733,7 @@ body.hud-enabled .footer-link::after {
     overflow: hidden;
     background: linear-gradient(155deg, rgba(18, 20, 32, 0.96), rgba(9, 10, 16, 0.99));
     border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: 0 14px 30px rgba(10, 12, 20, 0.16), 0 0 0 1px rgba(56, 189, 248, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     display: flex;
     flex-direction: column;
     transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
@@ -5734,7 +5742,7 @@ body.hud-enabled .footer-link::after {
 .cyl-card:hover .cyl-card-front {
     border-color: rgba(56, 189, 248, 0.65);
     background: linear-gradient(155deg, rgba(22, 26, 42, 0.98), rgba(10, 12, 22, 0.99));
-    box-shadow: 0 28px 70px rgba(56, 189, 248, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    box-shadow: 0 18px 36px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .cyl-img-wrap {
