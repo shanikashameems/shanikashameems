@@ -2232,10 +2232,10 @@ function initProjectCylinder() {
   const prev=document.getElementById("project-prev"), next=document.getElementById("project-next"), position=document.getElementById("project-position");
   if(!track||!cards.length)return;
   let active=0,startX=0,dragging=false,suppressClick=false;
-  let autoTimer=null;
+  let autoTimer=null,sectionVisible=false;
   const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;}}
-  function startAuto(){if(reducedMotion||mobile()||autoTimer)return;autoTimer=setInterval(()=>{if(!document.hidden&&!track.matches(":hover")&&!track.contains(document.activeElement)&&!dragging)go(1);},6200);}
+  function startAuto(){if(reducedMotion||mobile()||!sectionVisible||autoTimer)return;autoTimer=setInterval(()=>{if(!document.hidden&&!track.matches(":hover")&&!track.contains(document.activeElement)&&!dragging)go(1);},6200);}
   function resumeAuto(){stopAuto();setTimeout(startAuto,7200);}
   const mobile=()=>window.matchMedia("(max-width:760px)").matches;
   function render(){
@@ -2275,7 +2275,15 @@ function initProjectCylinder() {
   track.addEventListener("pointerenter",stopAuto);track.addEventListener("pointerleave",startAuto);
   track.addEventListener("focusin",stopAuto);track.addEventListener("focusout",()=>setTimeout(startAuto,180));
   window.addEventListener("resize",()=>{render();if(mobile())stopAuto();else startAuto();},{passive:true});
-  render();startAuto();
+  render();
+  const section=track.closest(".projects-section");
+  if(section&&typeof IntersectionObserver!=="undefined"){
+    const carouselObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      sectionVisible=entry.isIntersecting;
+      if(sectionVisible)startAuto();else stopAuto();
+    }),{threshold:.2});
+    carouselObserver.observe(section);
+  } else {sectionVisible=true;startAuto();}
 }
 function initGenieExperience() {
   const items=document.querySelectorAll(".experience-genie-rail .timeline-item");
