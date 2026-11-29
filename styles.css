@@ -5666,10 +5666,11 @@ body.hud-enabled .footer-link::after {
     text-transform: uppercase;
 }
 
-/* Stage — full-width horizontal billboard viewport */
+/* Stage — full-width 3D horizontal card stream */
 .cylinder-stage {
     width: 100%;
-    height: 460px;
+    height: 470px;
+    perspective: 1100px;
     position: relative;
     display: flex;
     align-items: center;
@@ -5678,15 +5679,16 @@ body.hud-enabled .footer-link::after {
     mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
-/* Track — continuous horizontal train with ZERO gap */
+/* Track — continuous horizontal card train with clean spacing */
 .cylinder-track {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    gap: 0;
-    height: 440px;
+    gap: 20px;
+    height: 420px;
     width: max-content;
     position: relative;
+    transform-style: preserve-3d;
     will-change: transform;
     cursor: grab;
     user-select: none;
@@ -5694,16 +5696,18 @@ body.hud-enabled .footer-link::after {
 
 .cylinder-track:active { cursor: grabbing; }
 
-/* Each card sits flush side-by-side like a billboard train */
+/* Individual rounded 3D cards flowing side-by-side */
 .cyl-card {
     position: relative;
-    flex: 0 0 330px;
-    width: 330px;
-    height: 440px;
-    border-radius: 0;
-    overflow: hidden;
+    flex: 0 0 320px;
+    width: 320px;
+    height: 420px;
+    border-radius: 22px;
+    overflow: visible;
+    transform-style: preserve-3d;
+    will-change: transform;
     cursor: pointer;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+    transition: filter 0.3s ease;
 }
 
 .cyl-card .cyl-card-detail {
@@ -5717,35 +5721,25 @@ body.hud-enabled .footer-link::after {
 .cyl-card-front {
     position: absolute;
     inset: 0;
-    border-radius: 0;
+    border-radius: 22px;
     overflow: hidden;
-    background: linear-gradient(160deg, rgba(16,16,24,0.96), rgba(9,9,15,0.99));
-    border-top: 1px solid rgba(56,123,246,0.22);
-    border-bottom: 1px solid rgba(56,123,246,0.22);
-    border-right: 1px solid rgba(56,189,248,0.16);
-    border-left: none;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+    background: linear-gradient(155deg, rgba(18, 20, 32, 0.96), rgba(9, 10, 16, 0.99));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     display: flex;
     flex-direction: column;
     transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
 }
 
 .cyl-card:hover .cyl-card-front {
-    border-top-color: rgba(56,189,248,0.55);
-    border-bottom-color: rgba(56,189,248,0.55);
-    background: linear-gradient(160deg, rgba(20,24,38,0.98), rgba(10,12,22,0.99));
-    box-shadow: inset 0 0 40px rgba(56,189,248,0.08);
-}
-
-@media (max-width: 768px) {
-    .cylinder-stage { height: 410px; }
-    .cylinder-track { height: 390px; }
-    .cyl-card { flex: 0 0 270px; width: 270px; height: 390px; }
+    border-color: rgba(56, 189, 248, 0.65);
+    background: linear-gradient(155deg, rgba(22, 26, 42, 0.98), rgba(10, 12, 22, 0.99));
+    box-shadow: 0 28px 70px rgba(56, 189, 248, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .cyl-img-wrap {
     width: 100%;
-    height: 180px;
+    height: 255px;
     overflow: hidden;
     position: relative;
     flex-shrink: 0;
@@ -5758,56 +5752,67 @@ body.hud-enabled .footer-link::after {
     transition: transform 0.5s ease;
 }
 
-.cyl-card:hover .cyl-img { transform: scale(1.05); }
+.cyl-card:hover .cyl-img { transform: scale(1.06); }
 
 .cyl-glare {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 55%);
     pointer-events: none;
 }
 
 .cyl-meta {
-    padding: 18px 20px;
+    padding: 14px 18px 16px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     flex: 1;
 }
 
 .cyl-tags {
     font-size: 0.6rem;
-    letter-spacing: 0.12em;
-    color: rgba(56,189,248,0.7);
+    letter-spacing: 0.11em;
+    color: rgba(56,189,248,0.78);
     text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .cyl-name {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     color: #fff;
     margin: 0;
 }
 
 .cyl-summary {
     font-size: 0.78rem;
-    color: rgba(255,255,255,0.55);
+    color: rgba(255,255,255,0.62);
     margin: 0;
+    line-height: 1.35;
 }
 
 .cyl-click-hint {
     display: inline-block;
-    font-size: 0.65rem;
+    font-size: 0.66rem;
     letter-spacing: 0.1em;
-    color: rgba(56,189,248,0.5);
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid rgba(56,189,248,0.1);
+    color: rgba(56,189,248,0.6);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.08);
     transition: color 0.3s;
 }
 
-.cyl-card:hover .cyl-click-hint { color: rgba(56,189,248,0.9); }
+.cyl-card:hover .cyl-click-hint { color: rgba(56,189,248,0.95); }
+
+@media (max-width: 768px) {
+    .cylinder-stage { height: 420px; }
+    .cylinder-track { height: 375px; gap: 14px; }
+    .cyl-card { flex: 0 0 265px; width: 265px; height: 375px; }
+    .cyl-img-wrap { height: 215px; }
+}
 
 /* Nav dots */
 .cyl-nav-dots {

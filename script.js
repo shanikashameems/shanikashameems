@@ -2499,14 +2499,16 @@ document.addEventListener("DOMContentLoaded", () => {
         track.appendChild(frag2);
 
         const allCards = Array.from(track.querySelectorAll(".cyl-card"));
+        const stage = track.parentElement;
         const overlay = document.getElementById("cylOverlay");
         const detailPanel = document.getElementById("cylDetailPanel");
 
         let offset = 0;
         let velocity = 0;
-        const baseSpeed = 58; // px per second — silky billboard glide
+        const baseSpeed = 115; // px per second — crisp, energetic billboard flow
         let isPaused = false;
         let isHovered = false;
+        let hoveredCard = null;
         let isDragging = false;
         let didDrag = false;
         let dragStartX = 0;
@@ -2515,9 +2517,10 @@ document.addEventListener("DOMContentLoaded", () => {
         let lastTime = performance.now();
 
         function getSetWidth() {
-            const firstCard = originalCards[0];
-            const cardW = firstCard ? firstCard.getBoundingClientRect().width : 330;
-            return originalCards.length * cardW;
+            if (allCards.length > originalCards.length) {
+                return allCards[originalCards.length].offsetLeft - allCards[0].offsetLeft;
+            }
+            return track.scrollWidth / 3;
         }
 
         let setWidth = getSetWidth();
@@ -2530,23 +2533,57 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         track.addEventListener("mouseleave", () => {
             isHovered = false;
+            hoveredCard = null;
         });
+
+        allCards.forEach((card) => {
+            card.addEventListener("mouseenter", () => {
+                hoveredCard = card;
+            });
+            card.addEventListener("mouseleave", () => {
+                if (hoveredCard === card) hoveredCard = null;
+            });
+        });
+
+        function updateCards3D() {
+            const stageWidth = stage ? stage.clientWidth : window.innerWidth;
+            const stageCenter = stageWidth * 0.5;
+
+            for (let i = 0; i < allCards.length; i++) {
+                const card = allCards[i];
+                const cardCenter = card.offsetLeft + card.offsetWidth * 0.5 - offset;
+                const distFromCenter = cardCenter - stageCenter;
+                const norm = Math.max(-1.25, Math.min(1.25, distFromCenter / (stageWidth * 0.55)));
+
+                // Skip heavy transform updates for cards far off-screen
+                if (Math.abs(distFromCenter) > stageWidth * 0.85) continue;
+
+                const absN = Math.min(1, Math.abs(norm));
+                const rotY = -norm * 14;
+                const tz = (1 - absN) * 30 - 12 + (card === hoveredCard ? 18 : 0);
+                const scale = 0.93 + (1 - absN) * 0.08 + (card === hoveredCard ? 0.03 : 0);
+
+                card.style.transform = `perspective(1000px) translateZ(${tz.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+                card.style.zIndex = card === hoveredCard ? "20" : String(Math.round((1 - absN) * 10));
+            }
+        }
 
         function animate(now) {
             const dt = Math.min((now - lastTime) / 1000, 0.05);
             lastTime = now;
 
             if (!isPaused && !isDragging && !activeCard) {
-                const targetSpeed = isHovered ? baseSpeed * 0.32 : baseSpeed;
+                const targetSpeed = isHovered ? baseSpeed * 0.35 : baseSpeed;
                 offset += targetSpeed * dt + velocity;
-                velocity *= 0.92; // smooth momentum decay after drag
+                velocity *= 0.92;
             }
 
             if (setWidth > 0) {
                 offset = ((offset % setWidth) + setWidth) % setWidth;
             }
 
-            track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+            track.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
+            updateCards3D();
             requestAnimationFrame(animate);
         }
 
