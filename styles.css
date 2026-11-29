@@ -5650,7 +5650,7 @@ body.hud-enabled .footer-link::after {
 .neural-label-one { left:8%; top:19%; }.neural-label-two { right:8%; top:23%; }.neural-label-three { left:50%; bottom:9%; transform:translateX(-50%); }
 .neural-hint { position:absolute; right:1.5rem; bottom:1.35rem; color:rgba(250,248,244,.5); font:600 .6rem Inter,sans-serif; letter-spacing:.16em; }
 .neural-hint span { color:var(--accent-cyan); margin-left:.5rem; }
-.projects-carousel { position:relative; perspective:1400px; padding:1.5rem 0 4.5rem; overflow:hidden; }
+.projects-carousel { position:relative; perspective:1800px; padding:1.5rem 0 4.5rem; overflow:hidden; }
 .projects-carousel .projects-grid { position:relative; display:block; width:100%; min-height:clamp(410px,52vw,600px); transform-style:preserve-3d; }
 .projects-carousel .project-card { position:absolute; width:min(68vw,530px); height:clamp(380px,48vw,540px); left:50%; top:50%; margin:0; transform-style:preserve-3d; transform:translate(-50%,-50%); transition:transform .65s cubic-bezier(.2,.75,.2,1),opacity .65s ease,filter .65s ease; will-change:transform; }
 .projects-carousel .project-card .project-card-inner { height:100%; }
@@ -5766,3 +5766,4 @@ body.hud-enabled .footer-link::after {
 .skill-orbit-b span b { animation-duration:23s; animation-direction:reverse; }
 @keyframes counterOrbit { to { transform:rotate(-360deg); } }
 .neural-core strong { color:#faf8f4; }
+\n.projects-carousel .projects-grid { perspective-origin:50% 45%; }\n
