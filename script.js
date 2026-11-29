@@ -2223,8 +2223,8 @@ function initNeuralNetwork() {
   stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top};});
   stage.addEventListener("pointerleave",()=>{pointer={x:-1000,y:-1000};});
   resize();draw();window.addEventListener("resize",resize,{passive:true});
-  if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(stage);
-  window.addEventListener("load",resize,{once:true});
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(()=>{resize();if(reduced)draw();}).observe(stage);
+  window.addEventListener("load",()=>{resize();if(reduced)draw();},{once:true});
 }
 function initProjectCylinder() {
   const track=document.getElementById("projects-track");
@@ -2232,6 +2232,11 @@ function initProjectCylinder() {
   const prev=document.getElementById("project-prev"), next=document.getElementById("project-next"), position=document.getElementById("project-position");
   if(!track||!cards.length)return;
   let active=0,startX=0,dragging=false,suppressClick=false;
+  let autoTimer=null;
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;}}
+  function startAuto(){if(reducedMotion||mobile()||autoTimer)return;autoTimer=setInterval(()=>{if(!document.hidden&&!track.matches(":hover")&&!track.contains(document.activeElement)&&!dragging)go(1);},6200);}
+  function resumeAuto(){stopAuto();setTimeout(startAuto,7200);}
   const mobile=()=>window.matchMedia("(max-width:760px)").matches;
   function render(){
     const n=cards.length,step=360/n,radius=mobile()?Math.min(230,window.innerWidth*.48):Math.min(470,window.innerWidth*.36);
@@ -2249,7 +2254,7 @@ function initProjectCylinder() {
     if(position)position.textContent=String(active+1).padStart(2,"0")+" / "+String(n).padStart(2,"0");
   }
   function go(delta){active=(active+delta+cards.length)%cards.length;render();}
-  prev?.addEventListener("click",()=>go(-1));next?.addEventListener("click",()=>go(1));
+  prev?.addEventListener("click",()=>{go(-1);resumeAuto();});next?.addEventListener("click",()=>{go(1);resumeAuto();});
   cards.forEach((card,i)=>{
     card.addEventListener("click",()=>{if(i!==active){active=i;render();}});
     card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){if(i!==active){e.preventDefault();active=i;render();}}});
@@ -2260,15 +2265,17 @@ function initProjectCylinder() {
   });
   track.addEventListener("pointerup",e=>{
     if(!dragging)return;const dx=e.clientX-startX;
-    if(Math.abs(dx)>42){go(dx<0?1:-1);suppressClick=true;setTimeout(()=>suppressClick=false,0);}
+    if(Math.abs(dx)>42){go(dx<0?1:-1);suppressClick=true;setTimeout(()=>suppressClick=false,0);resumeAuto();}
     dragging=false;
   });
   track.addEventListener("pointercancel",()=>{dragging=false;});
   track.addEventListener("click",e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;}},true);
   track.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;dragging=true;},{passive:true});
   track.addEventListener("touchend",e=>{if(!dragging)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>38)go(dx<0?1:-1);dragging=false;},{passive:true});
-  window.addEventListener("resize",render,{passive:true});
-  render();
+  track.addEventListener("pointerenter",stopAuto);track.addEventListener("pointerleave",startAuto);
+  track.addEventListener("focusin",stopAuto);track.addEventListener("focusout",()=>setTimeout(startAuto,180));
+  window.addEventListener("resize",()=>{render();if(mobile())stopAuto();else startAuto();},{passive:true});
+  render();startAuto();
 }
 function initGenieExperience() {
   const items=document.querySelectorAll(".experience-genie-rail .timeline-item");
