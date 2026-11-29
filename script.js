@@ -2479,116 +2479,101 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ============================================================
-       CYLINDER CAROUSEL — Projects
+       HORIZONTAL BILLBOARD TRAIN — Projects
        ============================================================ */
     function initCylinderCarousel() {
         const track = document.getElementById("cylinderTrack");
         if (!track) return;
 
-        const cards = Array.from(track.querySelectorAll(".cyl-card"));
-        const N = cards.length;
-        if (!N) return;
+        const originalCards = Array.from(track.querySelectorAll(".cyl-card"));
+        if (!originalCards.length) return;
 
-        let radius = window.innerWidth < 768 ? 330 : 540;
-        const angleStep = 360 / N;
-        let currentAngle = 0;
-        let targetAngle = 0;
-        const autoRotateSpeed = 0.22;
-        let isAutoRotating = true;
+        // Duplicate cards once (and twice on ultra-wide screens) for seamless infinite billboard loop
+        const frag1 = document.createDocumentFragment();
+        const frag2 = document.createDocumentFragment();
+        originalCards.forEach((card) => {
+            frag1.appendChild(card.cloneNode(true));
+            frag2.appendChild(card.cloneNode(true));
+        });
+        track.appendChild(frag1);
+        track.appendChild(frag2);
+
+        const allCards = Array.from(track.querySelectorAll(".cyl-card"));
+        const overlay = document.getElementById("cylOverlay");
+        const detailPanel = document.getElementById("cylDetailPanel");
+
+        let offset = 0;
+        let velocity = 0;
+        const baseSpeed = 58; // px per second — silky billboard glide
+        let isPaused = false;
+        let isHovered = false;
         let isDragging = false;
         let didDrag = false;
         let dragStartX = 0;
-        let dragStartAngle = 0;
+        let lastDragX = 0;
         let activeCard = null;
-        let resumeTimer = null;
+        let lastTime = performance.now();
 
-        const overlay = document.getElementById("cylOverlay");
-        const detailPanel = document.getElementById("cylDetailPanel");
-        const dots = document.querySelectorAll(".cyl-dot");
-
-        window.addEventListener("resize", () => {
-            radius = window.innerWidth < 768 ? 330 : 540;
-        });
-
-        function setTrackAngle(angle) {
-            track.style.transform = `rotateY(${angle}deg)`;
-
-            const normalizedAngle = (((-angle) % 360) + 360) % 360;
-            const frontIndex = Math.round(normalizedAngle / angleStep) % N;
-
-            cards.forEach((card, i) => {
-                const diff = Math.abs((i - frontIndex + N) % N);
-                const minDiff = Math.min(diff, N - diff);
-                const brightness = minDiff === 0 ? 1 : minDiff === 1 ? 0.78 : 0.48;
-                const scale = minDiff === 0 ? 1 : minDiff === 1 ? 0.9 : 0.78;
-
-                const baseAngle = i * angleStep;
-                const rad = (baseAngle * Math.PI) / 180;
-                const x = Math.sin(rad) * radius;
-                const z = Math.cos(rad) * radius - radius;
-
-                card.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${baseAngle}deg) scale(${scale})`;
-                card.style.filter = `brightness(${brightness})`;
-                card.style.zIndex = minDiff === 0 ? "10" : minDiff === 1 ? "5" : "1";
-            });
-
-            dots.forEach((dot, i) => {
-                dot.classList.toggle("active", i === frontIndex);
-            });
+        function getSetWidth() {
+            const firstCard = originalCards[0];
+            const cardW = firstCard ? firstCard.getBoundingClientRect().width : 330;
+            return originalCards.length * cardW;
         }
 
-        function animate() {
-            if (isAutoRotating && !isDragging && !activeCard) {
-                targetAngle += autoRotateSpeed;
+        let setWidth = getSetWidth();
+        window.addEventListener("resize", () => {
+            setWidth = getSetWidth();
+        });
+
+        track.addEventListener("mouseenter", () => {
+            isHovered = true;
+        });
+        track.addEventListener("mouseleave", () => {
+            isHovered = false;
+        });
+
+        function animate(now) {
+            const dt = Math.min((now - lastTime) / 1000, 0.05);
+            lastTime = now;
+
+            if (!isPaused && !isDragging && !activeCard) {
+                const targetSpeed = isHovered ? baseSpeed * 0.32 : baseSpeed;
+                offset += targetSpeed * dt + velocity;
+                velocity *= 0.92; // smooth momentum decay after drag
             }
-            currentAngle += (targetAngle - currentAngle) * 0.07;
-            setTrackAngle(currentAngle);
+
+            if (setWidth > 0) {
+                offset = ((offset % setWidth) + setWidth) % setWidth;
+            }
+
+            track.style.transform = `translate3d(${-offset}px, 0, 0)`;
             requestAnimationFrame(animate);
         }
 
-        animate();
-
-        dots.forEach((dot, i) => {
-            dot.addEventListener("click", () => {
-                if (activeCard) return;
-                isAutoRotating = false;
-                targetAngle = -(i * angleStep);
-                while (targetAngle - currentAngle > 180) targetAngle -= 360;
-                while (currentAngle - targetAngle > 180) targetAngle += 360;
-                clearTimeout(resumeTimer);
-                resumeTimer = setTimeout(() => {
-                    if (!activeCard) isAutoRotating = true;
-                }, 3000);
-            });
-        });
+        requestAnimationFrame(animate);
 
         track.addEventListener("pointerdown", (e) => {
             if (e.target.closest(".cyl-close-btn") || activeCard) return;
             isDragging = true;
             didDrag = false;
             dragStartX = e.clientX;
-            dragStartAngle = targetAngle;
-            isAutoRotating = false;
-            clearTimeout(resumeTimer);
+            lastDragX = e.clientX;
+            velocity = 0;
         });
 
         window.addEventListener("pointermove", (e) => {
             if (!isDragging) return;
-            const dx = e.clientX - dragStartX;
-            if (Math.abs(dx) > 6) didDrag = true;
-            targetAngle = dragStartAngle + dx * 0.32;
+            const totalDx = e.clientX - dragStartX;
+            if (Math.abs(totalDx) > 6) didDrag = true;
+            const stepDx = e.clientX - lastDragX;
+            lastDragX = e.clientX;
+            offset -= stepDx;
+            velocity = -stepDx * 0.45;
         });
 
         window.addEventListener("pointerup", () => {
             if (!isDragging) return;
             isDragging = false;
-            if (didDrag) {
-                targetAngle = Math.round(targetAngle / angleStep) * angleStep;
-            }
-            clearTimeout(resumeTimer);
-            resumeTimer = setTimeout(() => {
-                if (!activeCard) isAutoRotating = true;
-            }, 3000);
         });
 
         function openCardDetail(card) {
@@ -2601,13 +2586,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             activeCard = card;
-            isAutoRotating = false;
-            clearTimeout(resumeTimer);
-
-            const idx = parseInt(card.dataset.index || "0", 10);
-            targetAngle = -(idx * angleStep);
-            while (targetAngle - currentAngle > 180) targetAngle -= 360;
-            while (currentAngle - targetAngle > 180) targetAngle += 360;
+            isPaused = true;
 
             const clone = detailEl.cloneNode(true);
             detailPanel.innerHTML = "";
@@ -2633,7 +2612,7 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => {
                 detailPanel.innerHTML = "";
                 activeCard = null;
-                isAutoRotating = true;
+                isPaused = false;
                 document.body.style.overflow = "";
             }, 420);
         }
@@ -2646,7 +2625,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        cards.forEach((card) => {
+        allCards.forEach((card) => {
             card.addEventListener("click", (e) => {
                 if (didDrag) return;
                 if (!e.target.closest(".cyl-close-btn")) {

@@ -5644,65 +5644,66 @@ body.hud-enabled .footer-link::after {
 
 .projects-cylinder-wrapper {
     width: 100%;
-    max-width: 1400px;
+    max-width: 100%;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
+    gap: 28px;
 }
 
 .projects-header {
     text-align: center;
+    padding: 0 24px;
 }
 
 .cylinder-hint {
     font-size: 0.8rem;
     letter-spacing: 0.15em;
-    color: rgba(var(--accent-cyan-rgb, 56, 189, 248), 0.6);
+    color: rgba(56, 189, 248, 0.65);
     margin-top: 8px;
     text-transform: uppercase;
 }
 
-/* Stage */
+/* Stage — full-width horizontal billboard viewport */
 .cylinder-stage {
     width: 100%;
-    height: 480px;
-    perspective: 1200px;
+    height: 460px;
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
-    overflow: visible;
-    margin-bottom: 24px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
-/* Track — rotates in 3D around Y axis */
+/* Track — continuous horizontal train with ZERO gap */
 .cylinder-track {
-    width: 300px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0;
     height: 440px;
+    width: max-content;
     position: relative;
-    transform-style: preserve-3d;
-    transition: none;
     will-change: transform;
     cursor: grab;
+    user-select: none;
 }
 
 .cylinder-track:active { cursor: grabbing; }
 
-/* Each card positioned around the cylinder */
+/* Each card sits flush side-by-side like a billboard train */
 .cyl-card {
-    position: absolute;
-    top: 0; left: 0;
-    width: 300px;
+    position: relative;
+    flex: 0 0 330px;
+    width: 330px;
     height: 440px;
-    transform-style: preserve-3d;
-    border-radius: 20px;
-    overflow: visible;
+    border-radius: 0;
+    overflow: hidden;
     cursor: pointer;
-    transition: filter 0.4s ease;
-    backface-visibility: visible;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
 }
 
 .cyl-card .cyl-card-detail {
@@ -5716,20 +5717,30 @@ body.hud-enabled .footer-link::after {
 .cyl-card-front {
     position: absolute;
     inset: 0;
-    border-radius: 20px;
+    border-radius: 0;
     overflow: hidden;
-    background: linear-gradient(145deg, rgba(16,16,24,0.95), rgba(10,10,16,0.98));
-    border: 1px solid rgba(56,123,246,0.25);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+    background: linear-gradient(160deg, rgba(16,16,24,0.96), rgba(9,9,15,0.99));
+    border-top: 1px solid rgba(56,123,246,0.22);
+    border-bottom: 1px solid rgba(56,123,246,0.22);
+    border-right: 1px solid rgba(56,189,248,0.16);
+    border-left: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
     display: flex;
     flex-direction: column;
-    transition: box-shadow 0.4s ease, border-color 0.4s ease;
-    backface-visibility: hidden;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
 }
 
 .cyl-card:hover .cyl-card-front {
-    border-color: rgba(56,189,248,0.5);
-    box-shadow: 0 20px 80px rgba(56,189,248,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
+    border-top-color: rgba(56,189,248,0.55);
+    border-bottom-color: rgba(56,189,248,0.55);
+    background: linear-gradient(160deg, rgba(20,24,38,0.98), rgba(10,12,22,0.99));
+    box-shadow: inset 0 0 40px rgba(56,189,248,0.08);
+}
+
+@media (max-width: 768px) {
+    .cylinder-stage { height: 410px; }
+    .cylinder-track { height: 390px; }
+    .cyl-card { flex: 0 0 270px; width: 270px; height: 390px; }
 }
 
 .cyl-img-wrap {
