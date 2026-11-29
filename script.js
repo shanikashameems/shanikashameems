@@ -2239,15 +2239,15 @@ function initProjectCylinder() {
   function resumeAuto(){stopAuto();setTimeout(startAuto,7200);}
   const mobile=()=>window.matchMedia("(max-width:760px)").matches;
   function render(){
-    const n=cards.length,step=360/n,radius=mobile()?Math.min(230,window.innerWidth*.48):Math.min(470,window.innerWidth*.36);
+    const n=cards.length,step=360/n,cardWidth=mobile()?Math.min(window.innerWidth*.82,420):Math.min(window.innerWidth*.68,530),radius=(cardWidth/(2*Math.tan(Math.PI/n)))*.86;
     cards.forEach((card,i)=>{
       let offset=(i-active+n)%n;if(offset>n/2)offset-=n;
-      const angle=offset*step,depth=Math.cos(angle*Math.PI/180),x=Math.sin(angle*Math.PI/180)*radius;
-      const scale=offset===0?1:Math.max(.72,.84+depth*.12);
-      card.style.transform="translate(-50%,-50%) translateX("+x+"px) translateZ("+(depth*110)+"px) rotateY("+(-angle*.45)+"deg) scale("+scale+")";
-      card.style.opacity=Math.abs(offset)>2?".12":String(Math.max(.35,1-Math.abs(offset)*.2));
+      const angle=offset*step,depth=Math.cos(angle*Math.PI/180);
+      const scale=offset===0?1:.94;
+      card.style.transform="translate(-50%,-50%) rotateY("+angle+"deg) translateZ("+radius+"px) scale("+scale+")";
+      card.style.opacity=Math.abs(offset)>2?".10":String(Math.max(.35,1-Math.abs(offset)*.19));
       card.style.filter=offset===0?"none":"brightness(.72) saturate(.8)";
-      card.style.zIndex=String(20-Math.abs(offset));
+      card.style.zIndex=String(Math.round((depth+1)*10));
       card.classList.toggle("is-active",offset===0);
       card.setAttribute("aria-hidden",offset===0?"false":"true");
     });
