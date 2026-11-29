@@ -507,6 +507,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================================================
     function initKineticHeadingRolls() {
         const headings = document.querySelectorAll(
+            "#interactive-lab .section-title, " +
             ".projects-header .projects-section-title, " +
             "#experience .section-title, " +
             "#skills .section-title, " +
@@ -533,9 +534,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 gsap.fromTo(charSpans, 
                     {
                         opacity: 0,
-                        y: 28,
-                        rotateX: -85,
-                        z: -20
+                        y: 36,
+                        rotateX: -95,
+                        rotateY: 18,
+                        z: -55,
+                        scale: 0.78,
+                        transformPerspective: 900
                     },
                     {
                         scrollTrigger: {
@@ -546,15 +550,39 @@ document.addEventListener("DOMContentLoaded", () => {
                         opacity: 1,
                         y: 0,
                         rotateX: 0,
+                        rotateY: 0,
                         z: 0,
-                        transformPerspective: 1000,
-                        duration: 0.7,
-                        stagger: 0.02,
-                        ease: "back.out(1.2)"
+                        scale: 1,
+                        transformPerspective: 900,
+                        duration: 0.78,
+                        stagger: 0.024,
+                        ease: "back.out(1.5)"
                     }
                 );
             }
         });
+
+        // 3D pop-up for the multi-line Contact display title
+        const contactDisplayTitle = document.querySelector("#contact .section-title");
+        if (contactDisplayTitle && typeof gsap !== "undefined") {
+            gsap.fromTo(
+                contactDisplayTitle,
+                { opacity: 0, y: 42, rotateX: -35, z: -45, transformPerspective: 1000 },
+                {
+                    scrollTrigger: {
+                        trigger: contactDisplayTitle,
+                        start: "top 90%",
+                        toggleActions: "play none none none"
+                    },
+                    opacity: 1,
+                    y: 0,
+                    rotateX: 0,
+                    z: 0,
+                    duration: 0.9,
+                    ease: "back.out(1.3)"
+                }
+            );
+        }
     }
 
     // ==========================================================================
@@ -750,21 +778,36 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }, 1500);
 
-        // 3D Stagger Entrance for Contact Box & Form Groups (Split-Slide Animation Style)
+        // 3D Stagger Entrance for Contact Box & Form Groups
         const contactBox = document.querySelector(".contact-box");
         if (contactBox) {
-            // 1. Scale and fade in the contact container card
-            gsap.from(contactBox, {
-                scrollTrigger: {
-                    trigger: contactBox,
-                    start: "top 90%",
-                    toggleActions: "play none none none"
+            // 1. 3D Pop-up entrance for the contact container card
+            gsap.fromTo(
+                contactBox,
+                {
+                    opacity: 0,
+                    y: 75,
+                    z: -110,
+                    rotateX: 20,
+                    scale: 0.9,
+                    transformPerspective: 1200
                 },
-                opacity: 0,
-                scale: 0.95,
-                duration: 1.2,
-                ease: "power3.out"
-            });
+                {
+                    scrollTrigger: {
+                        trigger: contactBox,
+                        start: "top 90%",
+                        toggleActions: "play none none none"
+                    },
+                    opacity: 1,
+                    y: 0,
+                    z: 0,
+                    rotateX: 0,
+                    scale: 1,
+                    duration: 1.0,
+                    ease: "back.out(1.3)",
+                    clearProps: "transform"
+                }
+            );
 
             // 2. Slide left side content from left
             const contactLeft = contactBox.querySelector(".contact-left");
@@ -2455,14 +2498,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const xc = x / rect.width - 0.5;
             const yc = y / rect.height - 0.5;
             
-            const maxTilt = 4; // Gentle tilt suited for larger card component bounds
+            const maxTilt = 9; // Crisp 3D parallax tilt for contact container
 
             gsap.to(contactBox, {
                 rotateX: -yc * maxTilt,
                 rotateY: xc * maxTilt,
-                transformPerspective: 1200,
+                transformPerspective: 1100,
                 ease: "power2.out",
-                duration: 0.45,
+                duration: 0.4,
                 overwrite: "auto"
             });
         });
@@ -2676,72 +2719,139 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ============================================================
-       GENIE SCROLL — Experience Section
+       GSAP SCROLLTRIGGER 3D TIMELINE — Experience Section
        ============================================================ */
     function initGenieScroll() {
+        const track = document.getElementById("genieExpTrack");
         const items = document.querySelectorAll(".genie-exp-item");
         if (!items.length) return;
 
-        const revealItem = (item, delayMs) => {
-            if (!item.classList.contains("genie-hidden")) return;
-            setTimeout(() => {
-                item.classList.remove("genie-hidden");
-                if (window.gsap) {
-                    gsap.fromTo(
-                        item,
-                        { scaleX: 0.12, scaleY: 0.12, skewX: -6, opacity: 0, y: 60, transformOrigin: "left center" },
-                        { scaleX: 1, scaleY: 1, skewX: 0, opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.35)", transformOrigin: "left center", clearProps: "transform" }
-                    );
-                } else {
-                    item.style.transition = "transform 0.65s cubic-bezier(0.16,1,0.3,1), opacity 0.65s ease";
-                    item.style.transform = "scale(1) translateY(0)";
-                    item.style.opacity = "1";
-                }
-            }, delayMs);
-        };
+        const progressLine = document.getElementById("genieTimelineProgress");
 
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        const item = entry.target;
-                        const index = parseInt(item.dataset.expIndex || "0", 10);
-                        revealItem(item, index * 120);
-                        observer.unobserve(item);
+        if (window.gsap && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Scrubbed vertical glowing timeline spine
+            if (progressLine && track) {
+                gsap.fromTo(
+                    progressLine,
+                    { scaleY: 0 },
+                    {
+                        scaleY: 1,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: track,
+                            start: "top 76%",
+                            end: "bottom 72%",
+                            scrub: 0.5
+                        }
                     }
-                });
-            },
-            { threshold: 0.08, rootMargin: "0px 0px 60px 0px" }
-        );
+                );
+            }
 
-        items.forEach((item) => {
-            item.classList.add("genie-hidden");
-            item.style.opacity = "0";
-            observer.observe(item);
-        });
+            // 2. Staggered 3D ScrollTrigger Pop-up per Experience card
+            items.forEach((item, index) => {
+                const card = item.querySelector(".genie-exp-card");
+                if (!card) return;
 
-        // Safety net: never leave items hidden
+                gsap.fromTo(
+                    card,
+                    {
+                        opacity: 0,
+                        y: 75,
+                        z: -130,
+                        rotateX: 28,
+                        rotateY: -8,
+                        scale: 0.86,
+                        transformPerspective: 1100,
+                        transformOrigin: "50% 80%"
+                    },
+                    {
+                        scrollTrigger: {
+                            trigger: item,
+                            start: "top 86%",
+                            toggleActions: "play none none none",
+                            onEnter: () => item.classList.add("is-revealed")
+                        },
+                        opacity: 1,
+                        y: 0,
+                        z: 0,
+                        rotateX: 0,
+                        rotateY: 0,
+                        scale: 1,
+                        duration: 0.85,
+                        delay: (index % 4) * 0.08,
+                        ease: "back.out(1.45)",
+                        clearProps: "transform"
+                    }
+                );
+            });
+        } else {
+            items.forEach((item) => item.classList.add("is-revealed"));
+        }
+
+        // Safety net: never leave cards hidden
         setTimeout(() => {
-            items.forEach((item, idx) => {
-                if (item.classList.contains("genie-hidden")) {
-                    revealItem(item, idx * 80);
+            items.forEach((item) => {
+                const card = item.querySelector(".genie-exp-card");
+                if (card && parseFloat(window.getComputedStyle(card).opacity) === 0) {
+                    item.classList.add("is-revealed");
+                    if (window.gsap) {
+                        gsap.to(card, { opacity: 1, y: 0, z: 0, rotateX: 0, rotateY: 0, scale: 1, duration: 0.6, ease: "power2.out", clearProps: "transform" });
+                    } else {
+                        card.style.opacity = "1";
+                    }
                 }
             });
         }, 2500);
 
+        // 3. Apple-like 3D hover tilt & click-to-expand elastic bounce
+        const isDesktop = !window.matchMedia("(max-width: 900px)").matches && !("ontouchstart" in window);
+
         items.forEach((item) => {
+            const card = item.querySelector(".genie-exp-card");
             const front = item.querySelector(".genie-exp-front");
+
+            if (isDesktop && card && window.gsap) {
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const xc = (e.clientX - rect.left) / rect.width - 0.5;
+                    const yc = (e.clientY - rect.top) / rect.height - 0.5;
+                    gsap.to(card, {
+                        rotateX: -yc * 6,
+                        rotateY: xc * 6,
+                        z: 14,
+                        transformPerspective: 1000,
+                        duration: 0.28,
+                        ease: "power2.out",
+                        overwrite: "auto"
+                    });
+                });
+
+                card.addEventListener("mouseleave", () => {
+                    gsap.to(card, {
+                        rotateX: 0,
+                        rotateY: 0,
+                        z: 0,
+                        duration: 0.55,
+                        ease: "power3.out",
+                        overwrite: "auto"
+                    });
+                });
+            }
+
             if (!front) return;
             front.addEventListener("click", () => {
                 const isOpen = item.classList.contains("genie-open");
                 items.forEach((i) => i.classList.remove("genie-open"));
                 if (!isOpen) {
                     item.classList.add("genie-open");
-                    if (window.gsap) {
-                        const card = item.querySelector(".genie-exp-card");
-                        if (card) {
-                            gsap.fromTo(card, { scaleX: 0.96 }, { scaleX: 1, duration: 0.45, ease: "elastic.out(1, 0.5)", clearProps: "transform" });
-                        }
+                    if (window.gsap && card) {
+                        gsap.fromTo(
+                            card,
+                            { scaleX: 0.96, rotateX: -3 },
+                            { scaleX: 1, rotateX: 0, duration: 0.48, ease: "elastic.out(1, 0.5)", clearProps: "transform" }
+                        );
                     }
                 }
             });
