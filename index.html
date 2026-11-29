@@ -304,14 +304,14 @@
                         </div>
                     </div>
 
-                    <div class="projects-carousel" id="projects-carousel"><div class="projects-grid" id="projects-track">
+                    <div class="projects-carousel" id="projects-carousel" role="region" aria-label="Featured projects carousel"><div class="projects-grid" id="projects-track">
                         <!-- Project 0: MunchVision (First Place) -->
                         <div class="project-card" data-project-index="0" tabindex="0">
                             <div class="project-card-inner">
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
                                     <div class="project-image-wrapper">
-                                        <img src="assets/project_munchvision.svg" alt="MunchVision" class="project-img">
+                                        <img src="assets/project_munchvision.svg" loading="lazy" decoding="async" alt="MunchVision" class="project-img">
                                         <div class="project-glare"></div>
                                     </div>
                                     <div class="project-meta">
@@ -360,7 +360,7 @@
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
                                     <div class="project-image-wrapper">
-                                        <img src="assets/project_sentinel.png" alt="Sentinel AI" class="project-img">
+                                        <img src="assets/project_sentinel.png" loading="lazy" decoding="async" alt="Sentinel AI" class="project-img">
                                         <div class="project-glare"></div>
                                     </div>
                                     <div class="project-meta">
@@ -406,7 +406,7 @@
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
                                     <div class="project-image-wrapper">
-                                        <img src="assets/project_linkedin.png" alt="LinkedIn AI Writer" class="project-img">
+                                        <img src="assets/project_linkedin.png" loading="lazy" decoding="async" alt="LinkedIn AI Writer" class="project-img">
                                         <div class="project-glare"></div>
                                     </div>
                                     <div class="project-meta">
@@ -455,7 +455,7 @@
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
                                     <div class="project-image-wrapper">
-                                        <img src="assets/project_bgremover.png" alt="AI Background Remover" class="project-img">
+                                        <img src="assets/project_bgremover.png" loading="lazy" decoding="async" alt="AI Background Remover" class="project-img">
                                         <div class="project-glare"></div>
                                     </div>
                                     <div class="project-meta">
@@ -504,7 +504,7 @@
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
                                     <div class="project-image-wrapper">
-                                        <img src="assets/project_qrcode.png" alt="QR Studio" class="project-img">
+                                        <img src="assets/project_qrcode.png" loading="lazy" decoding="async" alt="QR Studio" class="project-img">
                                         <div class="project-glare"></div>
                                     </div>
                                     <div class="project-meta">
@@ -553,7 +553,7 @@
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
                                     <div class="project-image-wrapper">
-                                        <img src="assets/project_file_morpher.png" alt="File Morpher" class="project-img">
+                                        <img src="assets/project_file_morpher.png" loading="lazy" decoding="async" alt="File Morpher" class="project-img">
                                         <div class="project-glare"></div>
                                     </div>
                                     <div class="project-meta">
@@ -768,8 +768,8 @@
                     <div class="skills-orbit-wrap">
                       <div class="skill-universe" aria-label="Orbiting technology stack">
                         <div class="skill-universe-core"><span>MY</span><strong>TECH STACK</strong></div>
-                        <div class="skill-orbit skill-orbit-a"><span>Python</span><span>Machine Learning</span><span>SQL</span><span>FastAPI</span></div>
-                        <div class="skill-orbit skill-orbit-b"><span>LangChain</span><span>Scikit-learn</span><span>NumPy</span><span>Git</span></div>
+                        <div class="skill-orbit skill-orbit-a"><span><b>Python</b></span><span><b>Machine Learning</b></span><span><b>SQL</b></span><span><b>FastAPI</b></span></div>
+                        <div class="skill-orbit skill-orbit-b"><span><b>LangChain</b></span><span><b>Scikit-learn</b></span><span><b>NumPy</b></span><span><b>Git</b></span></div>
                       </div>
                       <div class="skills-orbit-ring"></div><div class="skills-orbit-ring skills-orbit-ring-two"></div><div class="skills-grid">
                         <!-- Skill 1: ML -->
@@ -780,10 +780,10 @@
                                     <h3 class="skill-title">Machine Learning</h3>
                                     <p class="skill-short">Learning from data. Solving real problems.</p>
                                     <div class="skill-front-tags">
-                                        <span>Python</span>
-                                        <span>Scikit-learn</span>
+                                        <span><b>Python</b></span>
+                                        <span><b>Scikit-learn</b></span>
                                         <span>Pandas</span>
-                                        <span>NumPy</span>
+                                        <span><b>NumPy</b></span>
                                     </div>
                                 </div>
                                 <div class="skill-card-back">
@@ -807,7 +807,7 @@
                                     <p class="skill-short">Building applications that think a little smarter.</p>
                                     <div class="skill-front-tags">
                                         <span>LLMs</span>
-                                        <span>LangChain</span>
+                                        <span><b>LangChain</b></span>
                                         <span>LangGraph</span>
                                         <span>RAG</span>
                                     </div>
@@ -832,10 +832,10 @@
                                     <h3 class="skill-title">Backend Development</h3>
                                     <p class="skill-short">The engine behind every great application.</p>
                                     <div class="skill-front-tags">
-                                        <span>FastAPI</span>
+                                        <span><b>FastAPI</b></span>
                                         <span>Node.js</span>
                                         <span>REST APIs</span>
-                                        <span>SQL</span>
+                                        <span><b>SQL</b></span>
                                     </div>
                                 </div>
                                 <div class="skill-card-back">
@@ -884,9 +884,9 @@
                                     <p class="skill-short">Every dataset has a story to tell.</p>
                                     <div class="skill-front-tags">
                                         <span>Pandas</span>
-                                        <span>NumPy</span>
+                                        <span><b>NumPy</b></span>
                                         <span>Matplotlib</span>
-                                        <span>SQL</span>
+                                        <span><b>SQL</b></span>
                                     </div>
                                 </div>
                                 <div class="skill-card-back">
