@@ -504,55 +504,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3. KINETIC 3D CHARACTER ROLL-IN ON SECTION HEADINGS
     // ==========================================================================
     function initKineticHeadingRolls() {
-        const headings = document.querySelectorAll(
-            ".projects-header .projects-section-title, " +
-            "#experience .section-title, " +
-            "#skills .section-title, " +
-            "#education .section-title, " +
-            "#connect .section-title, " +
-            "#contact .projects-section-title"
-        );
-
-        headings.forEach(heading => {
-            const rawText = heading.textContent.trim();
-            if (!rawText || heading.dataset.rolled) return;
-            heading.dataset.rolled = "true";
-            heading.setAttribute("aria-label", rawText);
-
-            // Split text into words, then characters
-            const words = rawText.split(" ");
-            heading.innerHTML = words.map(word => {
-                const chars = word.split("").map(ch => `<span class="roll-char">${ch}</span>`).join("");
-                return `<span class="roll-word">${chars}</span>`;
-            }).join("&nbsp;");
-
-            const charSpans = heading.querySelectorAll(".roll-char");
-            if (typeof gsap !== "undefined") {
-                gsap.fromTo(charSpans, 
-                    {
-                        opacity: 0,
-                        y: 28,
-                        rotateX: -85,
-                        z: -20
-                    },
-                    {
-                        scrollTrigger: {
-                            trigger: heading,
-                            start: "top 88%",
-                            toggleActions: "play none none none"
-                        },
-                        opacity: 1,
-                        y: 0,
-                        rotateX: 0,
-                        z: 0,
-                        transformPerspective: 1000,
-                        duration: 0.7,
-                        stagger: 0.02,
-                        ease: "back.out(1.2)"
-                    }
-                );
-            }
-        });
+        // Section headings remain readable at all times; no legacy scroll-triggered text roll.
+        document.querySelectorAll(".reveal-on-scroll").forEach(el => el.classList.add("active"));
     }
 
     // ==========================================================================
@@ -624,196 +577,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================================================================
     function initGSAPScrollTrigger() {
-        gsap.registerPlugin(ScrollTrigger);
-
-        // ==========================================================================
-        // SPEED-REACTIVE GLOWING BLUE BACKGROUND WIRE (Sleek thin wire)
-        // ==========================================================================
-        const wirePath = document.getElementById("blue-wire-path");
-        if (wirePath) {
-            const pathLength = 100; // Normalized using pathLength="100" in HTML
-            
-            // Set dash attributes to start completely un-drawn
-            wirePath.style.strokeDasharray = pathLength;
-            wirePath.style.strokeDashoffset = pathLength;
-            
-            // Draw path along the scroll through the wrapper sections
-            gsap.to(wirePath, {
-                strokeDashoffset: 0,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: ".wire-container-wrapper",
-                    start: "top 80%",
-                    end: "bottom 80%",
-                    scrub: 0.2,
-                    onUpdate: (self) => {
-                        // Animation 2: Scroll-Velocity Dilation
-                        const velocity = Math.abs(self.getVelocity());
-                        const extraWidth = Math.min(velocity / 200, 4.0); // max 4px extra thickness
-                        gsap.to(wirePath, {
-                            strokeWidth: (8.0 + extraWidth) + "px",
-                            duration: 0.3,
-                            overwrite: "auto"
-                        });
-                    }
-                }
-            });
-
-            // Animation 3: Interactive Card-Hover Glow Transmission
-            const interactiveCards = document.querySelectorAll(
-                ".project-card, .experience-card-3d, .skill-card-3d, .cert-card-static"
-            );
-            interactiveCards.forEach(card => {
-                card.addEventListener("mouseenter", () => {
-                    wirePath.classList.add("active-glow");
-                });
-                card.addEventListener("mouseleave", () => {
-                    wirePath.classList.remove("active-glow");
-                });
-            });
-        }
-
-        // ==========================================================================
-        // SECTION DESCRIPTIONS: SUBTITLE 3D GLIDE ENTRANCES
-        // ==========================================================================
-        const sectionDescs = document.querySelectorAll(
-            ".projects-header .projects-section-desc, " +
-            "#experience .section-desc, " +
-            "#skills .section-desc, " +
-            "#education .section-desc, " +
-            "#connect .section-desc, " +
-            "#contact .section-desc, #contact .contact-text"
-        );
-
-        sectionDescs.forEach(desc => {
-            desc.classList.remove("reveal-on-scroll");
-
-            gsap.from(desc, {
-                scrollTrigger: {
-                    trigger: desc,
-                    start: "top 90%",
-                    toggleActions: "play none none none"
-                },
-                opacity: 0,
-                y: 20,
-                duration: 0.8,
-                ease: "power2.out"
-            });
-        });
-
-        // 3D Stagger Reveal for Project Cards inside the Projects grid (Individual Triggers)
-        const projectCardsList = document.querySelectorAll(".projects-grid .project-card");
-        projectCardsList.forEach((card, index) => {
-            gsap.fromTo(card, 
-                {
-                    opacity: 0,
-                    y: 60,
-                    z: -80,
-                    rotateX: -12,
-                    rotateY: 6
-                },
-                {
-                    scrollTrigger: {
-                        trigger: card,
-                        start: "top 95%",
-                        toggleActions: "play none none none"
-                    },
-                    opacity: 1,
-                    y: 0,
-                    z: 0,
-                    rotateX: 0,
-                    rotateY: 0,
-                    transformPerspective: 1500,
-                    duration: 1.0,
-                    delay: (index % 3) * 0.1, // Stagger elements in the same row
-                    ease: "power3.out"
-                }
-            );
-        });
-
-        // Safety fallback: Ensure cards are visible after 1.5 seconds even if ScrollTrigger fails or is blocked
-        setTimeout(() => {
-            projectCardsList.forEach(card => {
-                if (parseFloat(window.getComputedStyle(card).opacity) === 0) {
-                    gsap.to(card, {
-                        opacity: 1,
-                        y: 0,
-                        z: 0,
-                        rotateX: 0,
-                        rotateY: 0,
-                        duration: 0.5,
-                        ease: "power2.out"
-                    });
-                }
-            });
-        }, 1500);
-
-        // 3D Stagger Entrance for Contact Box & Form Groups (Split-Slide Animation Style)
-        const contactBox = document.querySelector(".contact-box");
-        if (contactBox) {
-            // 1. Scale and fade in the contact container card
-            gsap.from(contactBox, {
-                scrollTrigger: {
-                    trigger: contactBox,
-                    start: "top 90%",
-                    toggleActions: "play none none none"
-                },
-                opacity: 0,
-                scale: 0.95,
-                duration: 1.2,
-                ease: "power3.out"
-            });
-
-            // 2. Slide left side content from left
-            const contactLeft = contactBox.querySelector(".contact-left");
-            if (contactLeft) {
-                gsap.from(contactLeft, {
-                    scrollTrigger: {
-                        trigger: contactBox,
-                        start: "top 85%",
-                        toggleActions: "play none none none"
-                    },
-                    opacity: 0,
-                    x: -60,
-                    duration: 1.0,
-                    ease: "power3.out"
-                });
-            }
-
-            // 3. Slide right side content from right
-            const contactRight = contactBox.querySelector(".contact-right");
-            if (contactRight) {
-                gsap.from(contactRight, {
-                    scrollTrigger: {
-                        trigger: contactBox,
-                        start: "top 85%",
-                        toggleActions: "play none none none"
-                    },
-                    opacity: 0,
-                    x: 60,
-                    duration: 1.0,
-                    ease: "power3.out"
-                });
-            }
-
-            // 4. Stagger fade & scale form fields inside the right column
-            const rightFormElements = contactBox.querySelectorAll(".contact-right .form-group, .contact-right .btn-submit");
-            if (rightFormElements.length > 0) {
-                gsap.from(rightFormElements, {
-                    scrollTrigger: {
-                        trigger: contactBox,
-                        start: "top 80%",
-                        toggleActions: "play none none none"
-                    },
-                    opacity: 0,
-                    scale: 0.92,
-                    z: -20,
-                    duration: 0.8,
-                    stagger: 0.08,
-                    ease: "power2.out"
-                });
-            }
-        }
+        // The old scrubbed wire and per-card scroll staggers are intentionally removed.
+        // The hero entrance stays intact; the new sections run their own focused interactions.
+        if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
+        const wire = document.querySelector(".bg-wire-container");
+        if (wire) wire.setAttribute("aria-hidden", "true");
     }
 
     // ==========================================================================
@@ -822,77 +590,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================================================
     // ABOUT ME SECTION: 3D PORTRAIT & SCROLL SEQUENCE REVEAL
     function initAboutMeScrollTrigger() {
-        if (!document.getElementById("about")) return;
-
-        ScrollTrigger.matchMedia({
-            // Desktop Layout (pin and animate portrait touching bottom, left bio/titles, right flowy badges)
-            "(min-width: 1001px)": function() {
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: "#about",
-                        start: "top top",
-                        end: "+=160%",
-                        pin: true,
-                        scrub: 1.5,
-                        anticipatePin: 1
-                    }
-                });
-
-                // Set initial states - keep image anchored at bottom (y: 0)
-                gsap.set(".about-portrait-wrapper", {
-                    y: 0,
-                    scale: 0.95,
-                    opacity: 0
-                });
-
-                // 1. Portrait fades and scales to 1.0 at bottom center
-                tl.fromTo(".about-portrait-wrapper",
-                    { scale: 0.95, opacity: 0 },
-                    { scale: 1.0, opacity: 1, duration: 1.0, ease: "power2.out" },
-                    0
-                );
-
-                // 2. Left column bio content slide-in
-                tl.fromTo("#about .about-content .fade-up-init",
-                    { opacity: 0, x: -60, rotateY: 10, transformOrigin: "left center" },
-                    { opacity: 1, x: 0, rotateY: 0, duration: 0.8, ease: "power2.out", stagger: 0.1 },
-                    0.2
-                );
-
-                // 3. Right column flowy badges reveal
-                const flowyBadges = document.querySelectorAll("#about .flowy-badge");
-                tl.fromTo(flowyBadges,
-                    { opacity: 0, x: 40 },
-                    { opacity: 0.3, x: 0, duration: 0.8, ease: "power2.out", stagger: 0.08 },
-                    0.3
-                );
-            },
-            
-            // Mobile/Tablet Layout (standard scroll fade-up reveal, no pinning)
-            "(max-width: 1000px)": function() {
-                gsap.set(".about-portrait-wrapper", {
-                    y: 0,
-                    scale: 1,
-                    opacity: 1
-                });
-
-                gsap.fromTo("#about .fade-up-init, #about .flowy-badge",
-                    { opacity: 0, y: 25 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.6,
-                        ease: "power2.out",
-                        stagger: 0.05,
-                        scrollTrigger: {
-                            trigger: "#about",
-                            start: "top 80%",
-                            toggleActions: "play none none none"
-                        }
-                    }
-                );
-            }
-        });
+        // Keep the About section readable without pinning or hijacking page scroll.
+        if (typeof gsap !== "undefined") {
+            gsap.set(".about-portrait-wrapper", { y: 0, scale: 1, opacity: 1 });
+            gsap.set("#about .fade-up-init, #about .flowy-badge", { opacity: 1, x: 0, y: 0, rotateY: 0 });
+        }
     }
 
     // ==========================================================================
@@ -1203,7 +905,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 link.classList.add("active");
             } else if (href === `#projects` && currentSectionId === `projects`) {
                 link.classList.add("active");
-            } else if (href === `#experience` && ['experience', 'skills', 'education', 'connect'].includes(currentSectionId)) {
+            } else if (href === `#neural` && currentSectionId === `neural`) {
+                link.classList.add("active");
+            } else if (href === `#experience` && currentSectionId === `experience`) {
+                link.classList.add("active");
+            } else if (href === `#skills` && currentSectionId === `skills`) {
+                link.classList.add("active");
+            } else if (href === `#connect` && currentSectionId === `connect`) {
                 link.classList.add("active");
             } else if (href === `#contact` && currentSectionId === `contact`) {
                 link.classList.add("active");
@@ -2503,7 +2211,7 @@ function initNeuralNetwork() {
       const n=nodes[i];
       if(!reduced){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>width)n.vx*=-1;if(n.y<0||n.y>height)n.vy*=-1;}
       const dx=n.x-pointer.x,dy=n.y-pointer.y,dist=Math.hypot(dx,dy);
-      if(dist<110){n.x+=dx/dist*.12;n.y+=dy/dist*.12;}
+      if(dist>0.01 && dist<110){n.x+=dx/dist*.12;n.y+=dy/dist*.12;}
       for(let j=i+1;j<nodes.length;j++){
         const m=nodes[j],d=Math.hypot(n.x-m.x,n.y-m.y);
         if(d<125){ctx.strokeStyle="rgba(95,164,255,"+((1-d/125)*.2)+")";ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();}
@@ -2515,24 +2223,24 @@ function initNeuralNetwork() {
   stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top};});
   stage.addEventListener("pointerleave",()=>{pointer={x:-1000,y:-1000};});
   resize();draw();window.addEventListener("resize",resize,{passive:true});
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(stage);
+  window.addEventListener("load",resize,{once:true});
 }
 function initProjectCylinder() {
   const track=document.getElementById("projects-track");
   const cards=track?Array.from(track.querySelectorAll(".project-card")):[];
   const prev=document.getElementById("project-prev"), next=document.getElementById("project-next"), position=document.getElementById("project-position");
   if(!track||!cards.length)return;
-  let active=0,startX=0,dragging=false;
+  let active=0,startX=0,dragging=false,suppressClick=false;
   const mobile=()=>window.matchMedia("(max-width:760px)").matches;
   function render(){
-    const n=cards.length,step=360/n, radius=mobile()?Math.min(230,window.innerWidth*.48):Math.min(470,window.innerWidth*.36);
+    const n=cards.length,step=360/n,radius=mobile()?Math.min(230,window.innerWidth*.48):Math.min(470,window.innerWidth*.36);
     cards.forEach((card,i)=>{
       let offset=(i-active+n)%n;if(offset>n/2)offset-=n;
-      const angle=offset*step;
-      const depth=Math.cos(angle*Math.PI/180);
-      const x=Math.sin(angle*Math.PI/180)*radius;
-      const scale=offset===0?1:Math.max(.72, .84+depth*.12);
+      const angle=offset*step,depth=Math.cos(angle*Math.PI/180),x=Math.sin(angle*Math.PI/180)*radius;
+      const scale=offset===0?1:Math.max(.72,.84+depth*.12);
       card.style.transform="translate(-50%,-50%) translateX("+x+"px) translateZ("+(depth*110)+"px) rotateY("+(-angle*.45)+"deg) scale("+scale+")";
-      card.style.opacity= Math.abs(offset)>2?".12":String(Math.max(.35,1-Math.abs(offset)*.2));
+      card.style.opacity=Math.abs(offset)>2?".12":String(Math.max(.35,1-Math.abs(offset)*.2));
       card.style.filter=offset===0?"none":"brightness(.72) saturate(.8)";
       card.style.zIndex=String(20-Math.abs(offset));
       card.classList.toggle("is-active",offset===0);
@@ -2542,7 +2250,21 @@ function initProjectCylinder() {
   }
   function go(delta){active=(active+delta+cards.length)%cards.length;render();}
   prev?.addEventListener("click",()=>go(-1));next?.addEventListener("click",()=>go(1));
-  cards.forEach((card,i)=>{card.addEventListener("click",()=>{if(i!==active){active=i;render();}});card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){if(i!==active){e.preventDefault();active=i;render();}}});});
+  cards.forEach((card,i)=>{
+    card.addEventListener("click",()=>{if(i!==active){active=i;render();}});
+    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){if(i!==active){e.preventDefault();active=i;render();}}});
+  });
+  track.addEventListener("pointerdown",e=>{
+    if(e.pointerType!=="mouse"||e.target.closest("a,button"))return;
+    startX=e.clientX;dragging=true;track.setPointerCapture?.(e.pointerId);
+  });
+  track.addEventListener("pointerup",e=>{
+    if(!dragging)return;const dx=e.clientX-startX;
+    if(Math.abs(dx)>42){go(dx<0?1:-1);suppressClick=true;setTimeout(()=>suppressClick=false,0);}
+    dragging=false;
+  });
+  track.addEventListener("pointercancel",()=>{dragging=false;});
+  track.addEventListener("click",e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;}},true);
   track.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;dragging=true;},{passive:true});
   track.addEventListener("touchend",e=>{if(!dragging)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>38)go(dx<0?1:-1);dragging=false;},{passive:true});
   window.addEventListener("resize",render,{passive:true});
