@@ -13,7 +13,7 @@
     <link rel="manifest" href="/site.webmanifest">
 
     <!-- Primary SEO Metadata -->
-    <meta name="description" content="Official portfolio of Shanika Shameem S, a Generative AI Developer and Machine Learning Engineer. Explore interactive 3D Web interfaces, secure agent pipelines, and real-time developer labs.">
+    <meta name="description" content="Official portfolio of Shanika Shameem S, a Generative AI Developer and Machine Learning Engineer. Explore interactive 3D Web interfaces, secure agent pipelines, and interactive AI work, machine learning projects, and responsive digital experiences.">
     <meta name="keywords" content="shanika shameem, shanikashameem, shanika, shanikashameems, Shanika Shameem S, Generative AI Developer, ML Engineer, CSE student, 3D Portfolio, Machine Learning, Creative Developer, LLM pipelines">
     <meta name="author" content="Shanika Shameem S">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -102,8 +102,10 @@
         <a href="#hero" class="logo">shanikashameems.</a>
         <div class="nav-pills" id="nav-pills">
             <a href="#about" class="nav-pill-btn glass-pill magnetic">ABOUT •</a>
+            <a href="#neural" class="nav-pill-btn glass-pill magnetic">THINK •</a>
             <a href="#projects" class="nav-pill-btn glass-pill magnetic">PROJECTS •</a>
             <a href="#experience" class="nav-pill-btn glass-pill magnetic">EXPERIENCE •</a>
+            <a href="#skills" class="nav-pill-btn glass-pill magnetic">SKILLS •</a>
             <a href="#contact" class="nav-pill-btn dark-pill magnetic">LET'S TALK ••</a>
         </div>
         <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle menu">
@@ -274,115 +276,26 @@
             </div>
 
             <!-- Interactive Engineering Lab (Component Sandbox & Dev Console) -->
-            <section class="interactive-lab-section" id="interactive-lab">
-                <div class="container lab-container">
-                    <div class="lab-header reveal-on-scroll">
-                        <span class="lab-eyebrow">LABORATORY EXPERIMENT</span>
-                        <h2 class="section-title">INTERACTIVE DEV PLAYGROUND</h2>
-                        <p class="section-desc">Manipulate 3D transform perspectives and inspect real-time viewport matrix calculations.</p>
-                    </div>
+            <!-- 3. Interactive neural network feature -->
+<section class="neural-section" id="neural">
+  <div class="container">
+    <div class="cinematic-section-heading">
+      <span class="section-kicker">A LITTLE ABOUT HOW I THINK</span>
+      <h2 class="section-title">INTELLIGENCE IN MOTION</h2>
+      <p class="section-desc">I like connecting ideas, data, and systems. Explore the network.</p>
+    </div>
+    <div class="neural-stage">
+      <canvas id="neural-canvas" aria-label="Interactive neural network visualization"></canvas>
+      <div class="neural-core"><span class="neural-core-orbit"></span><strong>AI</strong><small>CONNECTED THINKING</small></div>
+      <div class="neural-label neural-label-one"><b>01 / LEARN</b><span>Machine learning</span></div>
+      <div class="neural-label neural-label-two"><b>02 / BUILD</b><span>Generative AI</span></div>
+      <div class="neural-label neural-label-three"><b>03 / SHIP</b><span>Backend systems</span></div>
+      <div class="neural-hint">MOVE TO INTERACT <span>↗</span></div>
+    </div>
+  </div>
+</section>
 
-                    <div class="lab-grid">
-                        <!-- Left Panel: Live Preview Card -->
-                        <div class="lab-preview-panel">
-                            <!-- Premium 3D Perspective Warp Backdrop Grid -->
-                            <div class="lab-grid-backdrop" id="lab-grid-backdrop"></div>
-                            <div class="lab-preview-card" id="lab-preview-card">
-                                <div class="lab-card-glare"></div>
-                                <div class="lab-telemetry-pointer" id="lab-telemetry-pointer"></div>
-                                <div class="lab-card-header">
-                                    <div class="lab-card-chip"></div>
-                                    <span class="lab-card-status">SYSTEM ACTIVE</span>
-                                </div>
-                                <div class="lab-card-body">
-                                    <h3 class="lab-card-title">SHANIKA'S DEV PROTOCOL</h3>
-                                    <div class="lab-card-bar"></div>
-                                    <p class="lab-card-desc">Interactive Dev Card. Adjust the parameters on the right to tilt, scale, and recolor this container in 3D perspective space.</p>
-                                    <div class="lab-card-specs">
-                                        <div class="spec-item">
-                                            <span class="spec-label">COORDS</span>
-                                            <span class="spec-val" id="lab-val-coords">X: 0.00, Y: 0.00</span>
-                                        </div>
-                                        <div class="spec-item">
-                                            <span class="spec-label">PERSPECTIVE</span>
-                                            <span class="spec-val" id="lab-val-persp">1000px</span>
-                                        </div>
-                                        <div class="spec-item">
-                                            <span class="spec-label">MAX TILT</span>
-                                            <span class="spec-val" id="lab-val-tilt">15deg</span>
-                                        </div>
-                                        <div class="spec-item">
-                                            <span class="spec-label">GLOW</span>
-                                            <span class="spec-val" id="lab-val-glow">0.40</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="lab-card-footer">
-                                    <span class="lab-card-badge">VER 2.5.0</span>
-                                    <span class="lab-card-serial">SH-8822</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Panel: Sliders & Console -->
-                        <div class="lab-control-panel">
-                            <div class="lab-controls">
-                                <h4 class="control-panel-title">PARAMETER CONTROLS</h4>
-                                <div class="control-row">
-                                    <label for="slider-persp">Perspective Depth: <span id="label-persp">1000px</span></label>
-                                    <input type="range" id="slider-persp" min="400" max="2500" value="1000" class="lab-slider">
-                                </div>
-                                <div class="control-row">
-                                    <label for="slider-tilt">Max Tilt Bound: <span id="label-tilt">15deg</span></label>
-                                    <input type="range" id="slider-tilt" min="5" max="35" value="15" class="lab-slider">
-                                </div>
-                                <div class="control-row">
-                                    <label for="slider-glow">Glow Intensity: <span id="label-glow">0.4</span></label>
-                                    <input type="range" id="slider-glow" min="0" max="1" step="0.1" value="0.4" class="lab-slider">
-                                </div>
-                                <div class="control-row">
-                                    <label>Console Matrix Theme:</label>
-                                    <div class="custom-dropdown" id="select-theme-dropdown">
-                                        <div class="dropdown-trigger" id="select-theme-trigger">
-                                            <span class="theme-dot cyber-blue"></span>
-                                            <span class="trigger-text">Cyber Blue</span>
-                                            <span class="trigger-arrow">▼</span>
-                                        </div>
-                                        <div class="dropdown-menu" id="select-theme-menu">
-                                            <div class="dropdown-item active" data-value="cyber-blue">
-                                                <span class="theme-dot cyber-blue"></span> Cyber Blue
-                                            </div>
-                                            <div class="dropdown-item" data-value="acid-green">
-                                                <span class="theme-dot acid-green"></span> Acid Green
-                                            </div>
-                                            <div class="dropdown-item" data-value="neon-violet">
-                                                <span class="theme-dot neon-violet"></span> Neon Violet
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <input type="hidden" id="select-theme" value="cyber-blue">
-                                </div>
-                            </div>
-
-                            <div class="lab-console">
-                                <div class="console-header">
-                                    <span class="console-dot red"></span>
-                                    <span class="console-dot yellow"></span>
-                                    <span class="console-dot green"></span>
-                                    <span class="console-title">transform_debugger.sh</span>
-                                </div>
-                                <div class="console-body" id="console-body">
-                                    <div class="console-line text-cyan">[SYSTEM] Initializing 3D transform debugger...</div>
-                                    <div class="console-line text-cyan">[SYSTEM] Ready. Hover over the left card to capture telemetry log.</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. Projects Section (Featured Work) -->
-            <section class="projects-section" id="projects">
+<section class="projects-section" id="projects">
                 <div class="container projects-container">
                     <div class="projects-header reveal-on-scroll">
                         <div class="projects-title-wrapper">
@@ -390,9 +303,9 @@
                         </div>
                     </div>
 
-                    <div class="projects-grid">
+                    <div class="projects-carousel" id="projects-carousel"><div class="projects-grid" id="projects-track">
                         <!-- Project 0: MunchVision (First Place) -->
-                        <div class="project-card" data-project-index="0">
+                        <div class="project-card" data-project-index="0" tabindex="0">
                             <div class="project-card-inner">
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
@@ -441,7 +354,7 @@
                         </div>
 
                         <!-- Project 1: Sentinel AI -->
-                        <div class="project-card" data-project-index="1">
+                        <div class="project-card" data-project-index="1" tabindex="0">
                             <div class="project-card-inner">
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
@@ -487,7 +400,7 @@
                         </div>
 
                         <!-- Project 2: LinkedIn AI Writer -->
-                        <div class="project-card" data-project-index="2">
+                        <div class="project-card" data-project-index="2" tabindex="0">
                             <div class="project-card-inner">
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
@@ -536,7 +449,7 @@
                         </div>
 
                         <!-- Project 3: AI Background Remover -->
-                        <div class="project-card" data-project-index="3">
+                        <div class="project-card" data-project-index="3" tabindex="0">
                             <div class="project-card-inner">
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
@@ -585,7 +498,7 @@
                         </div>
 
                         <!-- Project 4: QR Studio -->
-                        <div class="project-card" data-project-index="4">
+                        <div class="project-card" data-project-index="4" tabindex="0">
                             <div class="project-card-inner">
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
@@ -634,7 +547,7 @@
                         </div>
 
                         <!-- Project 5: File Morpher -->
-                        <div class="project-card" data-project-index="5">
+                        <div class="project-card" data-project-index="5" tabindex="0">
                             <div class="project-card-inner">
                                 <!-- Front of Card -->
                                 <div class="project-card-front">
@@ -678,7 +591,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div><div class="carousel-controls"><button class="carousel-arrow" id="project-prev" aria-label="Previous project">←</button><span class="carousel-position" id="project-position">01 / 06</span><button class="carousel-arrow" id="project-next" aria-label="Next project">→</button></div></div>
                 </div>
             </section>
 
@@ -688,7 +601,7 @@
                     <h2 class="section-title reveal-on-scroll">PROFESSIONAL EXPERIENCE</h2>
                     <p class="section-desc reveal-on-scroll">A journey of continuous learning, innovation, and industry contribution.</p>
                     
-                    <div class="timeline">
+                    <div class="experience-genie-rail"><span class="genie-rail-line"></span><div class="timeline">
                         <!-- Experience Item 0: Noobtron Solutions -->
                         <div class="timeline-item">
                             <div class="experience-card-3d" data-exp-id="4">
@@ -851,7 +764,7 @@
                     <h2 class="section-title reveal-on-scroll">CORE SKILLS</h2>
                     <p class="section-desc reveal-on-scroll">Active matrix of technologies, frameworks, and core methodologies.</p>
                     
-                    <div class="skills-grid">
+                    <div class="skills-orbit-wrap"><div class="skills-orbit-ring"></div><div class="skills-orbit-ring skills-orbit-ring-two"></div><div class="skills-grid">
                         <!-- Skill 1: ML -->
                         <div class="skill-card-3d" data-skill-id="1">
                             <div class="skill-card-inner">
@@ -1045,7 +958,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div></div>
                 </div>
             </section>
 
@@ -1097,7 +1010,7 @@
                     <h2 class="section-title reveal-on-scroll">CERTIFICATIONS</h2>
                     <p class="section-desc reveal-on-scroll">Industry credentials, specializations, and validated technical proficiencies.</p>
                     
-                    <div class="certs-grid">
+                    <div class="hyperspace-field" aria-hidden="true"></div><div class="certs-grid">
                         <!-- Cert 1: Oracle AI Foundations -->
                         <div class="cert-card-static">
                             <div class="cert-card-header">
@@ -1235,34 +1148,24 @@
         </div> <!-- End of Wire Container Wrapper -->
 
         <!-- 7. Contact Section (CONNECT) -->
-        <section class="contact-section" id="contact">
-            <div class="container">
-                <div class="contact-box">
-                    <div class="contact-grid">
-                        <div class="contact-left">
-                            <h2 class="projects-section-title">Let's Talk</h2>
-                            <h3 class="section-title">Let's build<br>something<br><span class="accent-text">extraordinary.</span></h3>
-                            <p class="contact-text">
-                                Looking for a ML developer, a Gen AI integrations engineer, or a research collaborator? Get in touch to establish a transmission.
-                            </p>
-                            <div class="contact-methods">
-                                <a href="mailto:shanikashameem7@gmail.com" class="contact-item magnetic">
-                                    <span class="contact-label">Email</span>
-                                    <span class="contact-value">shanikashameem7@gmail.com</span>
-                                </a>
-                                <a href="https://www.linkedin.com/in/shanikashameem" target="_blank" class="contact-item magnetic">
-                                    <span class="contact-label">LinkedIn</span>
-                                    <span class="contact-value">shanikashameem</span>
-                                </a>
-                                <div class="contact-item">
-                                    <span class="contact-label">Phone</span>
-                                    <span class="contact-value">+91 9042861077</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-right">
-                            <form
+        <section class="contact-section contact-launch-section" id="contact">
+  <div class="container contact-launch-inner">
+    <span class="section-kicker">END OF TRANSMISSION</span>
+    <h2 class="section-title">HAVE SOMETHING<br><span class="accent-text">IN MIND?</span></h2>
+    <button class="contact-open-button" id="contact-open" type="button">LET'S CONNECT <span>↗</span></button>
+  </div>
+  <div class="contact-modal" id="contact-modal" aria-hidden="true">
+    <div class="contact-modal-backdrop" data-contact-close></div>
+    <div class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+      <button class="contact-modal-close" id="contact-close" type="button" aria-label="Close contact dialog">×</button>
+      <span class="section-kicker">OPEN CHANNEL</span>
+      <h2 id="contact-modal-title">Let's build<br><span class="accent-text">something useful.</span></h2>
+      <div class="contact-modal-links">
+        <a href="mailto:shanikashameem7@gmail.com">EMAIL <span>shanikashameem7@gmail.com ↗</span></a>
+        <a href="https://www.linkedin.com/in/shanikashameem" target="_blank" rel="noreferrer">LINKEDIN <span>shanikashameem ↗</span></a>
+        <a href="https://github.com/shanikashameems" target="_blank" rel="noreferrer">GITHUB <span>shanikashameems ↗</span></a>
+      </div>
+      <form
                                 class="contact-form"
                                 id="contact-form"
                                 action="https://formspree.io/f/mdarvder"
@@ -1336,11 +1239,9 @@
                                 </button>
 
                             </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    </div>
+  </div>
+</section>
 
         <!-- Footer -->
         <footer class="footer">
