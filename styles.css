@@ -5755,3 +5755,8 @@ body.hud-enabled .footer-link::after {
 @media (prefers-reduced-motion:reduce) {
  .skill-orbit,.skill-orbit-b { animation:none!important; }
 }
+
+@media (max-width:760px) {
+ .projects-carousel .projects-grid { touch-action:pan-y; }
+ .connect-section:before { animation:none; opacity:.24; }
+}
