@@ -2503,10 +2503,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const overlay = document.getElementById("cylOverlay");
         const detailPanel = document.getElementById("cylDetailPanel");
 
+        // Move overlay and detail panel to document.body so position:fixed is viewport-relative (outside perspective)
+        if (overlay && overlay.parentElement !== document.body) {
+            document.body.appendChild(overlay);
+        }
+        if (detailPanel && detailPanel.parentElement !== document.body) {
+            document.body.appendChild(detailPanel);
+        }
+
         let offset = 0;
         let velocity = 0;
         const baseSpeed = 115; // px per second — crisp, energetic billboard flow
-        let isPaused = false;
         let isHovered = false;
         let hoveredCard = null;
         let isDragging = false;
@@ -2572,8 +2579,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const dt = Math.min((now - lastTime) / 1000, 0.05);
             lastTime = now;
 
-            if (!isPaused && !isDragging && !activeCard) {
-                const targetSpeed = isHovered ? baseSpeed * 0.35 : baseSpeed;
+            if (!isDragging) {
+                const targetSpeed = isHovered && !activeCard ? baseSpeed * 0.35 : baseSpeed;
                 offset += targetSpeed * dt + velocity;
                 velocity *= 0.92;
             }
@@ -2623,7 +2630,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             activeCard = card;
-            isPaused = true;
 
             const clone = detailEl.cloneNode(true);
             detailPanel.innerHTML = "";
@@ -2639,7 +2645,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             overlay.classList.add("active");
             detailPanel.classList.add("active");
-            document.body.style.overflow = "hidden";
         }
 
         function closeDetail() {
@@ -2649,9 +2654,7 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => {
                 detailPanel.innerHTML = "";
                 activeCard = null;
-                isPaused = false;
-                document.body.style.overflow = "";
-            }, 420);
+            }, 360);
         }
 
         if (overlay) overlay.addEventListener("click", closeDetail);
