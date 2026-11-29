@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">MunchVision AI meal analysis</title><desc id="desc">A stylized meal scanning interface with a plated meal and nutrition insights.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07101d"/><stop offset=".55" stop-color="#111a2c"/><stop offset="1" stop-color="#05080f"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#387bf6" stop-opacity=".34"/><stop offset="1" stop-color="#387bf6" stop-opacity="0"/></radialGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f7f4"/><stop offset="1" stop-color="#b8c6d8"/></linearGradient>
+ <linearGradient id="food" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6bc62"/><stop offset=".5" stop-color="#d87839"/><stop offset="1" stop-color="#86482c"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<circle cx="900" cy="350" r="420" fill="url(#glow)"/>
+<path d="M0 680 C240 550 380 870 650 730 S1040 560 1200 680 V800 H0Z" fill="#0a1220"/>
+<g opacity=".3" stroke="#5fa4ff" fill="none"><path d="M0 110H1200M0 690H1200" stroke-dasharray="3 12"/><path d="M70 0V800M1130 0V800" stroke-dasharray="3 12"/></g>
+<g transform="translate(74 82)">
+ <text fill="#5fa4ff" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="7">AI • VISION • NUTRITION</text>
+ <text y="90" fill="#faf8f4" font-family="Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="-3">MunchVision</text>
+ <text y="137" fill="#a8b6ca" font-family="Arial,sans-serif" font-size="25">See what's on your plate.</text>
+ <rect y="202" width="280" height="62" rx="31" fill="#387bf6"/>
+ <text x="140" y="242" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="2">SCAN YOUR MEAL ↗</text>
+ <g transform="translate(0 330)" font-family="Arial,sans-serif">
+  <rect width="280" height="100" rx="18" fill="#121e31" stroke="#294b7c"/>
+  <text x="22" y="36" fill="#8fa9ca" font-size="15" letter-spacing="2">AI ESTIMATE</text>
+  <text x="22" y="76" fill="#faf8f4" font-size="34" font-weight="700">642 <tspan font-size="17" fill="#9db2cf">kcal</tspan></text>
+ </g>
+ <g transform="translate(0 450)" font-family="Arial,sans-serif">
+  <rect width="280" height="76" rx="16" fill="#101a2a" stroke="#243c5c"/>
+  <text x="18" y="31" fill="#91a6c3" font-size="14">PROTEIN</text><text x="18" y="57" fill="#faf8f4" font-size="23" font-weight="700">38g</text>
+  <text x="151" y="31" fill="#91a6c3" font-size="14">CARBS</text><text x="151" y="57" fill="#faf8f4" font-size="23" font-weight="700">54g</text>
+ </g>
+</g>
+<g transform="translate(750 400)">
+ <ellipse cx="0" cy="250" rx="250" ry="38" fill="#000" opacity=".55" filter="url(#shadow)"/>
+ <circle r="245" fill="#0a1423" stroke="#5fa4ff" stroke-opacity=".35" stroke-width="2"/>
+ <circle r="218" fill="url(#plate)" stroke="#fff" stroke-width="8"/>
+ <circle r="184" fill="#e8edf0"/>
+ <g>
+  <path d="M-128 -70 C-105 -150 -10 -156 46 -96 C105 -34 58 44 -14 58 C-93 73 -156 17 -128 -70Z" fill="url(#food)"/>
+  <path d="M-40 -117 C15 -168 100 -107 98 -50 C96 5 42 27 5 7 C-31 -13 -67 -84 -40 -117Z" fill="#e7a64e"/>
+  <path d="M-96 63 C-63 10 12 24 42 69 C79 124 3 163 -66 132 C-108 113 -121 94 -96 63Z" fill="#4f9668"/>
+  <path d="M62 75 C80 28 145 32 158 81 C169 123 126 151 91 128 C65 110 52 96 62 75Z" fill="#d45c43"/>
+  <g fill="#f2d77b"><circle cx="-91" cy="-67" r="12"/><circle cx="-52" cy="-93" r="8"/><circle cx="80" cy="-70" r="10"/><circle cx="102" cy="54" r="8"/><circle cx="-8" cy="105" r="9"/></g>
+  <g fill="#2f7550"><path d="M-154 6q-28 -32 -8 -52q21 19 8 52M135 -3q-1 -45 31 -54q4 31 -31 54M5 -154q25 -34 49 -16q-14 29 -49 16"/></g>
+ </g>
+ <circle r="229" fill="none" stroke="#387bf6" stroke-width="3" stroke-dasharray="10 16"/>
+ <path d="M-240 -118h54M-240 -118v54M240 118h-54M240 118v-54" fill="none" stroke="#5fa4ff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="translate(740 70)" font-family="Arial,sans-serif">
+ <rect width="365" height="80" rx="18" fill="#101b2b" stroke="#385f91"/>
+ <circle cx="38" cy="40" r="8" fill="#5fa4ff"/><text x="62" y="34" fill="#afc5e4" font-size="14" letter-spacing="2">VISION MODEL</text><text x="62" y="57" fill="#faf8f4" font-size="18" font-weight="700">Meal detected · 98% match</text>
+</g>
+<text x="1120" y="755" text-anchor="end" fill="#6582a8" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">01 / FEATURED PROJECT</text>
+</svg>
