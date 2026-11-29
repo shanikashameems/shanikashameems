@@ -5717,3 +5717,41 @@ body.hud-enabled .footer-link::after {
  .neural-core-orbit,.skills-orbit-ring,.connect-section:before { animation:none!important; }
  .projects-carousel .project-card,.contact-modal,.contact-modal-panel,.contact-open-button { transition:none!important; }
 }
+
+
+/* Final responsive and accessibility refinements */
+.bg-wire-container { display:none !important; }
+.reveal-on-scroll { opacity:1 !important; transform:none !important; }
+.about-me-section .fade-up-init { opacity:1; transform:none; }
+.about-me-section .flowy-badge { opacity:.94; }
+.hud-toggle-container { display:none !important; }
+.neural-core strong,.neural-label span { color:#faf8f4; }
+.neural-label { color:#faf8f4; }
+.contact-modal-panel h2,.contact-modal-links a span { color:#faf8f4; }
+.contact-modal-panel .form-input { color:#faf8f4; }
+.projects-carousel .project-card { cursor:grab; }
+.projects-carousel .project-card:active { cursor:grabbing; }
+.projects-carousel .project-card:focus-visible { outline:2px solid var(--accent-cyan); outline-offset:6px; }
+.skill-universe { position:relative; width:min(100%,760px); height:clamp(330px,42vw,490px); margin:0 auto 3.5rem; display:grid; place-items:center; isolation:isolate; }
+.skill-universe-core { z-index:2; width:155px;aspect-ratio:1;display:grid;place-content:center;text-align:center;border-radius:50%;border:1px solid rgba(95,164,255,.55);background:radial-gradient(circle,rgba(56,123,246,.25),rgba(7,12,22,.96) 72%);box-shadow:0 0 60px rgba(56,123,246,.2),inset 0 0 22px rgba(95,164,255,.1); }
+.skill-universe-core span { color:var(--accent-cyan);font:700 .65rem Inter,sans-serif;letter-spacing:.25em; }
+.skill-universe-core strong { color:#faf8f4;font:800 1.08rem Outfit,sans-serif;letter-spacing:.05em; }
+.skill-orbit { position:absolute; inset:8%; border:1px solid rgba(95,164,255,.22);border-radius:50%;animation:orbitSkills 30s linear infinite; }
+.skill-orbit-b { inset:22%; border-style:dashed; animation-duration:23s; animation-direction:reverse; }
+.skill-orbit span { position:absolute; padding:.65rem .9rem;border:1px solid rgba(95,164,255,.38);border-radius:999px;background:rgba(7,12,22,.92);box-shadow:0 6px 25px rgba(0,0,0,.22);color:#faf8f4;font:600 .72rem Inter,sans-serif;white-space:nowrap; }
+.skill-orbit span:nth-child(1) { top:-15px;left:50%;transform:translateX(-50%); }
+.skill-orbit span:nth-child(2) { right:-35px;top:45%; }
+.skill-orbit span:nth-child(3) { bottom:-15px;left:50%;transform:translateX(-50%); }
+.skill-orbit span:nth-child(4) { left:-32px;top:45%; }
+@keyframes orbitSkills { to { transform:rotate(360deg); } }
+@media (max-width:760px) {
+ .skill-universe { height:auto;min-height:0;display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin:0 auto 2.2rem;padding:1.5rem 0; }
+ .skill-universe-core { width:100%;height:auto;aspect-ratio:auto;border-radius:14px;padding:1rem; }
+ .skill-orbit,.skill-orbit-b { position:static;inset:auto;display:contents;animation:none; }
+ .skill-orbit span { position:static;transform:none!important;padding:.55rem .7rem;font-size:.68rem; }
+ .neural-label span { font-size:.78rem; }
+ .contact-modal-panel { max-height:90dvh; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .skill-orbit,.skill-orbit-b { animation:none!important; }
+}
