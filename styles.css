@@ -6420,3 +6420,113 @@ body.hud-enabled .footer-link::after {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ============================================================
+   APPLE SPATIAL 3D UPGRADE — Experience & Education
+   ============================================================ */
+/* Experience 3D Stereoscopic Layers + Specular Sheen */
+.genie-exp-card {
+    transform-style: preserve-3d;
+    --exp-mx: 50%;
+    --exp-my: 50%;
+}
+
+.genie-exp-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        420px circle at var(--exp-mx) var(--exp-my),
+        rgba(56, 189, 248, 0.16),
+        rgba(255, 255, 255, 0.05) 35%,
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.genie-exp-card:hover::after {
+    opacity: 1;
+}
+
+.genie-exp-front {
+    transform-style: preserve-3d;
+}
+
+.genie-exp-front .exp-badge {
+    transform: translateZ(24px);
+}
+
+.genie-exp-front .exp-meta {
+    transform-style: preserve-3d;
+}
+
+.genie-exp-front .exp-role {
+    transform: translateZ(34px);
+}
+
+.genie-exp-front .exp-org {
+    transform: translateZ(18px);
+}
+
+.genie-exp-front .exp-short,
+.genie-exp-front .genie-hint {
+    transform: translateZ(20px);
+}
+
+/* Education 3D Monolith Stereoscopic Depth + Specular Sheen */
+.education-section {
+    perspective: 1400px;
+}
+
+.education-card-3d {
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+}
+
+.education-card-front,
+.education-card-back {
+    transform-style: preserve-3d;
+    border: 1px solid rgba(56, 189, 248, 0.24) !important;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.32), 0 0 36px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.education-card-3d:hover .education-card-front,
+.education-card-3d:hover .education-card-back {
+    border-color: rgba(56, 189, 248, 0.55) !important;
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.42), 0 0 50px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.education-card-badge {
+    transform: translateZ(34px);
+}
+
+.education-card-main {
+    transform-style: preserve-3d;
+}
+
+.education-degree {
+    transform: translateZ(46px);
+}
+
+.education-inst {
+    transform: translateZ(30px);
+}
+
+.edu-short,
+.education-card-footer {
+    transform: translateZ(24px);
+}
+
+.edu-back-title {
+    transform: translateZ(36px);
+}
+
+.edu-back-desc,
+.edu-back-highlights {
+    transform: translateZ(24px);
+}

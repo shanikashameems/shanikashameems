@@ -104,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
             initMagneticButtons();
             initCylinderCarousel();
             initGenieScroll();
+            initEducation3DShowcase();
             initTaglineChanger();
             initHeroLetter3DParallax();
             initPremiumCardMechanics();
@@ -2749,44 +2750,37 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
-            // 2. 3D Orbital Side-Arc Swing per Experience card
-            items.forEach((item, index) => {
+            // 2. Scroll-scrubbed Apple Spatial 3D perspective unfold per Experience card
+            items.forEach((item) => {
                 const card = item.querySelector(".genie-exp-card");
                 if (!card) return;
-
-                const dir = index % 2 === 0 ? -1 : 1;
 
                 gsap.fromTo(
                     card,
                     {
-                        opacity: 0,
-                        x: dir * 85,
-                        y: 35,
-                        z: -150,
-                        rotateY: dir * -30,
-                        rotateX: 12,
-                        scale: 0.88,
-                        transformPerspective: 1150,
-                        transformOrigin: dir < 0 ? "left center" : "right center"
+                        opacity: 0.18,
+                        y: 65,
+                        z: -190,
+                        rotateX: 40,
+                        scale: 0.82,
+                        transformPerspective: 1200,
+                        transformOrigin: "50% 85%"
                     },
                     {
                         scrollTrigger: {
                             trigger: item,
-                            start: "top 86%",
-                            toggleActions: "play none none none",
-                            onEnter: () => item.classList.add("is-revealed")
+                            start: "top 94%",
+                            end: "top 46%",
+                            scrub: 0.65,
+                            onEnter: () => item.classList.add("is-revealed"),
+                            onLeaveBack: () => item.classList.remove("is-revealed")
                         },
                         opacity: 1,
-                        x: 0,
                         y: 0,
                         z: 0,
-                        rotateY: 0,
                         rotateX: 0,
                         scale: 1,
-                        duration: 0.9,
-                        delay: (index % 4) * 0.07,
-                        ease: "power3.out",
-                        clearProps: "transform"
+                        ease: "power2.out"
                     }
                 );
             });
@@ -2819,14 +2813,18 @@ document.addEventListener("DOMContentLoaded", () => {
             if (isDesktop && card && window.gsap) {
                 card.addEventListener("mousemove", (e) => {
                     const rect = card.getBoundingClientRect();
-                    const xc = (e.clientX - rect.left) / rect.width - 0.5;
-                    const yc = (e.clientY - rect.top) / rect.height - 0.5;
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty("--exp-mx", `${(x / rect.width) * 100}%`);
+                    card.style.setProperty("--exp-my", `${(y / rect.height) * 100}%`);
+                    const xc = x / rect.width - 0.5;
+                    const yc = y / rect.height - 0.5;
                     gsap.to(card, {
-                        rotateX: -yc * 6,
-                        rotateY: xc * 6,
-                        z: 14,
-                        transformPerspective: 1000,
-                        duration: 0.28,
+                        rotateX: -yc * 9,
+                        rotateY: xc * 9,
+                        z: 18,
+                        transformPerspective: 1100,
+                        duration: 0.25,
                         ease: "power2.out",
                         overwrite: "auto"
                     });
@@ -2860,6 +2858,47 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
         });
+    }
+
+    /* ============================================================
+       APPLE VISIONOS 3D MONOLITH — Education Section
+       ============================================================ */
+    function initEducation3DShowcase() {
+        const eduSection = document.getElementById("education");
+        const eduCard = document.querySelector("#education .education-card-3d");
+        if (!eduSection || !eduCard) return;
+
+        if (window.gsap && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.fromTo(
+                eduCard,
+                {
+                    opacity: 0.15,
+                    y: 85,
+                    z: -220,
+                    rotateX: 36,
+                    rotateY: -12,
+                    scale: 0.8,
+                    transformPerspective: 1200,
+                    transformOrigin: "50% 85%"
+                },
+                {
+                    scrollTrigger: {
+                        trigger: eduCard,
+                        start: "top 92%",
+                        end: "center 56%",
+                        scrub: 0.7
+                    },
+                    opacity: 1,
+                    y: 0,
+                    z: 0,
+                    rotateX: 0,
+                    rotateY: 0,
+                    scale: 1,
+                    ease: "power2.out"
+                }
+            );
+        }
     }
 
     /* ============================================================
