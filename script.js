@@ -104,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
             initMagneticButtons();
             initCylinderCarousel();
             initGenieScroll();
+            initCertBlackTunnel();
             initTaglineChanger();
             initHeroLetter3DParallax();
             initPremiumCardMechanics();
@@ -2749,52 +2750,46 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
-            // 2. Staggered 3D ScrollTrigger Pop-out from previous card
+            // 2. 3D Orbital Side-Arc Swing per Experience card
             items.forEach((item, index) => {
                 const card = item.querySelector(".genie-exp-card");
                 if (!card) return;
 
-                // Ensure earlier cards sit on top while the next card is tucked behind them
-                item.style.zIndex = String(items.length - index);
+                const dir = index % 2 === 0 ? -1 : 1;
 
-                const fromState =
-                    index === 0
-                        ? {
-                              opacity: 0,
-                              y: 45,
-                              z: -90,
-                              rotateX: 18,
-                              scale: 0.9,
-                              transformPerspective: 1100,
-                              transformOrigin: "50% 50%"
-                          }
-                        : {
-                              opacity: 0,
-                              y: -125,
-                              z: -110,
-                              rotateX: -18,
-                              scale: 0.86,
-                              transformPerspective: 1100,
-                              transformOrigin: "50% 0%"
-                          };
-
-                gsap.fromTo(card, fromState, {
-                    scrollTrigger: {
-                        trigger: item,
-                        start: "top 86%",
-                        toggleActions: "play none none none",
-                        onEnter: () => item.classList.add("is-revealed")
+                gsap.fromTo(
+                    card,
+                    {
+                        opacity: 0,
+                        x: dir * 85,
+                        y: 35,
+                        z: -150,
+                        rotateY: dir * -30,
+                        rotateX: 12,
+                        scale: 0.88,
+                        transformPerspective: 1150,
+                        transformOrigin: dir < 0 ? "left center" : "right center"
                     },
-                    opacity: 1,
-                    y: 0,
-                    z: 0,
-                    rotateX: 0,
-                    scale: 1,
-                    duration: 0.85,
-                    delay: (index % 4) * 0.06,
-                    ease: "back.out(1.45)",
-                    clearProps: "transform"
-                });
+                    {
+                        scrollTrigger: {
+                            trigger: item,
+                            start: "top 86%",
+                            toggleActions: "play none none none",
+                            onEnter: () => item.classList.add("is-revealed")
+                        },
+                        opacity: 1,
+                        x: 0,
+                        y: 0,
+                        z: 0,
+                        rotateY: 0,
+                        rotateX: 0,
+                        scale: 1,
+                        duration: 0.9,
+                        delay: (index % 4) * 0.07,
+                        ease: "power3.out",
+                        clearProps: "transform"
+                    }
+                );
             });
         } else {
             items.forEach((item) => item.classList.add("is-revealed"));
@@ -2866,6 +2861,128 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
         });
+    }
+
+    /* ============================================================
+       BLACK HOLLOW CIRCULAR TUNNEL — Certifications Section
+       ============================================================ */
+    function initCertBlackTunnel() {
+        const section = document.getElementById("connect");
+        const portal = document.getElementById("certTunnelPortal");
+        const cards = Array.from(document.querySelectorAll("#certTunnelGrid .cert-card-static"));
+        const rings = Array.from(document.querySelectorAll("#certTunnelRings .cert-tunnel-ring"));
+        const counterEl = document.getElementById("certHudCounter");
+        const fillEl = document.getElementById("certHudFill");
+
+        if (!section || !portal || !cards.length) return;
+
+        const N = cards.length;
+        const zGap = 580;
+        const totalDepth = (N - 1) * zGap;
+        const ringDepth = 2600;
+
+        // Smooth circular iris entry as user scrolls from Academic Journey into the tunnel
+        if (window.gsap && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.fromTo(
+                portal,
+                { scale: 0.84, opacity: 0.55, clipPath: "circle(22% at 50% 50%)" },
+                {
+                    scale: 1,
+                    opacity: 1,
+                    clipPath: "circle(100% at 50% 50%)",
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 88%",
+                        end: "top 18%",
+                        scrub: 0.6
+                    }
+                }
+            );
+        }
+
+        function renderCertTunnel(p) {
+            const travelZ = p * totalDepth;
+
+            // 1. Continuous circular hollow rings streaming toward the viewer
+            if (rings.length) {
+                const ringSpacing = ringDepth / rings.length;
+                const ringTravel = p * totalDepth * 1.1;
+                rings.forEach((ring, i) => {
+                    const z = ((i * ringSpacing + ringTravel) % ringDepth) - ringDepth + 350;
+                    const norm = (z + ringDepth - 350) / ringDepth;
+                    const opacity = norm < 0.14 ? norm / 0.14 : norm > 0.84 ? (1 - norm) / 0.16 : 1;
+                    ring.style.transform = `translate(-50%, -50%) translateZ(${z.toFixed(1)}px)`;
+                    ring.style.opacity = (opacity * 0.55).toFixed(3);
+                });
+            }
+
+            // 2. Flowy continuous stream of all 13 certification cards through the black circular tunnel
+            let closestIdx = 0;
+            let closestAbs = Infinity;
+
+            cards.forEach((card, i) => {
+                const relZ = travelZ - i * zGap;
+                const absZ = Math.abs(relZ);
+                if (absZ < closestAbs) {
+                    closestAbs = absZ;
+                    closestIdx = i;
+                }
+
+                let opacity = 0;
+                if (relZ <= 0) {
+                    opacity = relZ < -1500 ? 0 : Math.min(1, 1 - Math.abs(relZ) / 1500);
+                } else {
+                    opacity = relZ > 360 ? 0 : Math.max(0, 1 - relZ / 360);
+                }
+
+                // Gentle helical circular flow from the deep black center
+                const spiralAngle = i * 1.15;
+                const radialPull = relZ < 0 ? Math.min(1, -relZ / 900) : 0;
+                const xFlow = Math.cos(spiralAngle) * radialPull * 95;
+                const yFlow = Math.sin(spiralAngle) * radialPull * 45;
+                const zPos = relZ > 0 ? relZ * 1.25 : relZ;
+                const blurPx = relZ < -320 ? Math.min(4.5, (-relZ - 320) / 260) : relZ > 160 ? Math.min(4.5, (relZ - 160) / 55) : 0;
+                const isFocal = absZ < zGap * 0.45;
+
+                card.classList.toggle("cert-focal", isFocal);
+                card.style.opacity = opacity.toFixed(3);
+                card.style.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : "none";
+                card.style.zIndex = String(Math.round(50 - absZ / 40));
+                card.style.transform = `translate(-50%, -50%) translate3d(${xFlow.toFixed(1)}px, ${yFlow.toFixed(1)}px, ${zPos.toFixed(1)}px)`;
+            });
+
+            // 3. Update HUD counter & progress bar
+            const active = cards[closestIdx];
+            const issuerEl = active ? active.querySelector(".cert-issuer") : null;
+            const titleEl = active ? active.querySelector(".cert-title") : null;
+            const label = issuerEl ? issuerEl.textContent.trim() : titleEl ? titleEl.textContent.trim() : "";
+            const num = String(closestIdx + 1).padStart(2, "0");
+            const totalStr = String(N).padStart(2, "0");
+            if (counterEl) {
+                counterEl.textContent = `${num} / ${totalStr} • ${label}`;
+            }
+            if (fillEl) {
+                const progressScale = Math.max(1 / N, p);
+                fillEl.style.transform = `scaleX(${progressScale.toFixed(3)})`;
+            }
+        }
+
+        renderCertTunnel(0);
+
+        if (window.gsap && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+            ScrollTrigger.create({
+                trigger: section,
+                start: "top top",
+                end: "+=4200",
+                pin: true,
+                scrub: 0.85,
+                anticipatePin: 1,
+                onUpdate: (self) => renderCertTunnel(self.progress)
+            });
+        }
     }
 
     /* ============================================================

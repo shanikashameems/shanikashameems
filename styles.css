@@ -6420,3 +6420,159 @@ body.hud-enabled .footer-link::after {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ============================================================
+   CERTIFICATIONS — BLACK HOLLOW CIRCULAR TUNNEL
+   ============================================================ */
+.cert-tunnel-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 44px 0 36px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cert-tunnel-portal {
+    position: relative;
+    width: 100%;
+    height: min(560px, 68vh);
+    margin-top: 20px;
+    border-radius: 32px;
+    background: radial-gradient(circle at 50% 48%, #000000 0%, #010205 56%, #070a12 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38), inset 0 0 110px rgba(0, 0, 0, 0.95);
+    perspective: 950px;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+.cert-tunnel-aperture {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 48%, transparent 18%, rgba(0, 0, 0, 0.6) 62%, #000000 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.cert-tunnel-rings {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    perspective: 950px;
+    transform-style: preserve-3d;
+    z-index: 1;
+}
+
+.cert-tunnel-ring {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: 470px;
+    height: 470px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 26px rgba(56, 189, 248, 0.16), inset 0 0 24px rgba(255, 255, 255, 0.06);
+    transform: translate(-50%, -50%) translateZ(-800px);
+    will-change: transform, opacity;
+}
+
+.cert-tunnel-grid {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    perspective: 950px;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.cert-tunnel-grid .cert-card-static {
+    position: absolute !important;
+    left: 50%;
+    top: 47%;
+    width: min(370px, 84vw);
+    margin: 0 !important;
+    background: linear-gradient(155deg, rgba(12, 14, 22, 0.95), rgba(4, 5, 10, 0.98)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 22px !important;
+    padding: 24px 26px !important;
+    box-shadow: 0 24px 65px rgba(0, 0, 0, 0.85), 0 0 28px rgba(56, 189, 248, 0.14) !important;
+    transform-style: preserve-3d;
+    will-change: transform, opacity, filter;
+    pointer-events: none;
+}
+
+.cert-tunnel-grid .cert-card-static.cert-focal {
+    pointer-events: auto;
+    border-color: rgba(56, 189, 248, 0.55) !important;
+    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.9), 0 0 38px rgba(56, 189, 248, 0.26) !important;
+}
+
+.cert-tunnel-grid .cert-title {
+    color: #ffffff !important;
+}
+
+.cert-tunnel-grid .cert-topics {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.cert-tunnel-hud {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(5, 7, 12, 0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    z-index: 25;
+    max-width: 92%;
+}
+
+.cert-hud-counter {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #f8fafc;
+    white-space: nowrap;
+}
+
+.cert-hud-bar {
+    width: 110px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+}
+
+.cert-hud-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #ffffff);
+    transform-origin: left center;
+    transform: scaleX(0.08);
+}
+
+.cert-hud-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: rgba(56, 189, 248, 0.8);
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .cert-tunnel-portal { height: min(490px, 70vh); border-radius: 24px; }
+    .cert-tunnel-ring { width: 310px; height: 310px; }
+    .cert-hud-label { display: none; }
+    .cert-hud-bar { width: 70px; }
+}
