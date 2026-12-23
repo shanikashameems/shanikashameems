@@ -2624,8 +2624,7 @@ document.addEventListener("DOMContentLoaded", () => {
             lastTime = now;
 
             if (!isDragging) {
-                const targetSpeed = isHovered && !activeCard ? baseSpeed * 0.35 : baseSpeed;
-                offset += targetSpeed * dt + velocity;
+                offset += baseSpeed * dt + velocity;
                 velocity *= 0.92;
             }
 
