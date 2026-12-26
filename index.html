@@ -221,7 +221,7 @@
                     
                     <div class="about-text-block">
                         <p class="about-text fade-up-init" style="margin-bottom: 1.5rem;">
-                            I'm Shanika Shameem S, also known online as shanikashameem and shanikashameems. I'm a Computer Science and Engineering student passionate about building intelligent software with Machine Learning and Generative AI. I turn ideas into AI-powered applications, exploring LLMs, RAG, Agentic AI, and scalable backend systems.
+                            Turning ideas into code, curiosity into projects, and coffee into questionable decisions. Somewhere between AI and what's next.
                         </p>
                         <!-- 3D Floating Diary Button for Mobile View (Hidden on Desktop) -->
                         <div class="diary-button-wrapper about-diary-btn fade-up-init">
@@ -1110,108 +1110,103 @@
         </div> <!-- End of Wire Container Wrapper -->
 
         <!-- 7. Contact Section (CONNECT) -->
-        <section class="contact-section" id="contact">
+        <section class="contact-section contact-split-section" id="contact">
             <div class="container">
-                <div class="contact-box">
-                    <div class="contact-grid">
-                        <div class="contact-left">
-                            <h2 class="projects-section-title">Let's Talk</h2>
-                            <h3 class="section-title">Let's build<br>something<br><span class="accent-text">extraordinary.</span></h3>
-                            <p class="contact-text">
-                                Looking for a ML developer, a Gen AI integrations engineer, or a research collaborator? Get in touch to establish a transmission.
-                            </p>
-                            <div class="contact-methods">
-                                <a href="mailto:shanikashameem7@gmail.com" class="contact-item magnetic">
-                                    <span class="contact-label">Email</span>
-                                    <span class="contact-value">shanikashameem7@gmail.com</span>
-                                </a>
-                                <a href="https://www.linkedin.com/in/shanikashameem" target="_blank" class="contact-item magnetic">
-                                    <span class="contact-label">LinkedIn</span>
-                                    <span class="contact-value">shanikashameem</span>
-                                </a>
-                                <div class="contact-item">
-                                    <span class="contact-label">Phone</span>
-                                    <span class="contact-value">+91 9042861077</span>
+                <div class="contact-split-grid">
+                    <!-- Left Column on Ivory Background -->
+                    <div class="contact-left contact-split-left">
+                        <div class="contact-status-pill">
+                            <span class="status-dot"></span>
+                            <span>Available for new initiatives</span>
+                        </div>
+                        <h3 class="section-title contact-hero-title">Let's build<br>something<br>extraordinary.</h3>
+                        <p class="contact-text contact-split-desc">
+                            ML developer, Gen AI engineer, and research collaborator. Let's make something impactful.
+                        </p>
+
+                        <div class="direct-contacts-block">
+                            <span class="direct-contacts-heading">Direct Contacts</span>
+                            <div class="direct-contacts-row">
+                                <div class="direct-contact-card">
+                                    <span class="dc-label">✉ EMAIL</span>
+                                    <div class="dc-value-row">
+                                        <a href="mailto:shanikashameem7@gmail.com" class="dc-value">shanikashameem7@gmail.com</a>
+                                        <button type="button" class="dc-copy-btn" id="copyEmailBtn" title="Copy email" aria-label="Copy email">⧉</button>
+                                    </div>
                                 </div>
+                                <a href="https://www.linkedin.com/in/shanikashameem" target="_blank" class="direct-contact-card">
+                                    <span class="dc-label">in LINKEDIN</span>
+                                    <span class="dc-value">shanikashameem</span>
+                                </a>
+                                <a href="tel:+919042861077" class="direct-contact-card">
+                                    <span class="dc-label">✆ PHONE</span>
+                                    <span class="dc-value">+91 9042861077</span>
+                                </a>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="contact-right">
-                            <form
-                                class="contact-form"
-                                id="contact-form"
-                                action="https://formspree.io/f/mdarvder"
-                                method="POST"
-                                onsubmit="handleContactSubmit(event)">
-
-                                <!-- Subject -->
-                                <input
-                                    type="hidden"
-                                    name="_subject"
-                                    value="🚀 New Portfolio Transmission">
-
-                                <div class="form-group">
-                                    <input
-                                        type="text"
-                                        id="name"
-                                        name="name"
-                                        required
-                                        placeholder=" "
-                                        class="form-input">
-
-                                    <label for="name" class="form-label">
-                                        Name
-                                    </label>
-
-                                    <span class="form-line"></span>
-                                </div>
-
-                                <div class="form-group">
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        required
-                                        placeholder=" "
-                                        class="form-input">
-
-                                    <label for="email" class="form-label">
-                                        Email
-                                    </label>
-
-                                    <span class="form-line"></span>
-                                </div>
-
-                                <div class="form-group">
-                                    <textarea
-                                        id="message"
-                                        name="message"
-                                        required
-                                        rows="5"
-                                        placeholder=" "
-                                        class="form-input"></textarea>
-
-                                    <label for="message" class="form-label">
-                                        Message
-                                    </label>
-
-                                    <span class="form-line"></span>
-                                </div>
-
-                                <button
-                                    type="submit"
-                                    class="btn btn-primary btn-submit magnetic">
-
-                                    <span id="submit-text">
-                                        Send Transmission
-                                    </span>
-
-                                    <span class="btn-glow"></span>
-
-                                </button>
-
-                            </form>
+                    <!-- Right Column Dark Obsidian Card -->
+                    <div class="contact-right contact-box contact-dark-card">
+                        <div class="contact-intent-tabs" id="contactIntentTabs" role="tablist">
+                            <button type="button" class="intent-tab active" data-intent="Project">Project</button>
+                            <button type="button" class="intent-tab" data-intent="Role">Role</button>
+                            <button type="button" class="intent-tab" data-intent="Research">Research</button>
+                            <button type="button" class="intent-tab" data-intent="Say Hello">Say Hello</button>
                         </div>
+
+                        <form
+                            class="contact-form contact-dark-form"
+                            id="contact-form"
+                            action="https://formspree.io/f/mdarvder"
+                            method="POST"
+                            onsubmit="handleContactSubmit(event)">
+
+                            <input type="hidden" name="_subject" value="🚀 New Portfolio Transmission">
+                            <input type="hidden" name="inquiry_type" id="inquiry-type-input" value="Project">
+
+                            <div class="dark-field">
+                                <label for="name" class="dark-field-label">NAME</label>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    required
+                                    placeholder="Enter your name"
+                                    class="form-input dark-field-input">
+                            </div>
+
+                            <div class="dark-field">
+                                <label for="email" class="dark-field-label">EMAIL</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    required
+                                    placeholder="Enter your email address"
+                                    class="form-input dark-field-input">
+                            </div>
+
+                            <div class="dark-field">
+                                <label for="message" class="dark-field-label">MESSAGE</label>
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    required
+                                    rows="4"
+                                    placeholder="Tell me about your project, research, or vision..."
+                                    class="form-input dark-field-input dark-field-textarea"></textarea>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-submit dark-submit-btn magnetic">
+                                <span id="submit-text">Send Message →</span>
+                                <span class="btn-glow"></span>
+                            </button>
+
+                            <div class="dark-response-note">⚡ Typically responds within 24 hours</div>
+                        </form>
                     </div>
                 </div>
             </div>

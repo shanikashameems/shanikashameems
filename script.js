@@ -3042,11 +3042,44 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    function initContactSplitControls() {
+        const tabs = document.querySelectorAll("#contactIntentTabs .intent-tab");
+        const intentInput = document.getElementById("inquiry-type-input");
+        const copyBtn = document.getElementById("copyEmailBtn");
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                tabs.forEach((t) => t.classList.remove("active"));
+                tab.classList.add("active");
+                if (intentInput) {
+                    intentInput.value = tab.dataset.intent || tab.textContent.trim();
+                }
+            });
+        });
+
+        if (copyBtn) {
+            copyBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const email = "shanikashameem7@gmail.com";
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(() => {
+                        copyBtn.textContent = "✓";
+                        setTimeout(() => {
+                            copyBtn.textContent = "⧉";
+                        }, 1600);
+                    });
+                }
+            });
+        }
+    }
+
     init3DDiaryButton();
     initInteractiveLab();
     initSandboxDrawer();
     initHudToggle();
     initContactBox3DTilt();
+    initContactSplitControls();
     preloadAssets();
 });
 
