@@ -2749,34 +2749,40 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
-            // 2. Scroll-scrubbed Apple Spatial 3D perspective unfold per Experience card
-            items.forEach((item) => {
+            // 2. Scroll-scrubbed Apple 3D Hinge-Door & Cover-Flow Depth Sweep
+            items.forEach((item, index) => {
                 const card = item.querySelector(".genie-exp-card");
                 if (!card) return;
+
+                const dir = index % 2 === 0 ? -1 : 1;
 
                 gsap.fromTo(
                     card,
                     {
-                        opacity: 0.18,
-                        y: 65,
-                        z: -190,
-                        rotateX: 40,
-                        scale: 0.82,
+                        opacity: 0.15,
+                        x: dir * 48,
+                        y: 45,
+                        z: -170,
+                        rotateY: dir * -26,
+                        rotateX: 16,
+                        scale: 0.86,
                         transformPerspective: 1200,
-                        transformOrigin: "50% 85%"
+                        transformOrigin: dir < 0 ? "left center" : "right center"
                     },
                     {
                         scrollTrigger: {
                             trigger: item,
                             start: "top 94%",
                             end: "top 46%",
-                            scrub: 0.65,
+                            scrub: 0.6,
                             onEnter: () => item.classList.add("is-revealed"),
                             onLeaveBack: () => item.classList.remove("is-revealed")
                         },
                         opacity: 1,
+                        x: 0,
                         y: 0,
                         z: 0,
+                        rotateY: 0,
                         rotateX: 0,
                         scale: 1,
                         ease: "power2.out"
