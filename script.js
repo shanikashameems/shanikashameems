@@ -535,12 +535,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 gsap.fromTo(charSpans, 
                     {
                         opacity: 0,
-                        y: 36,
-                        rotateX: -95,
-                        rotateY: 18,
-                        z: -55,
-                        scale: 0.78,
-                        transformPerspective: 900
+                        y: 48,
+                        rotateX: -115,
+                        rotateY: 28,
+                        z: -90,
+                        scale: 0.65,
+                        transformPerspective: 950
                     },
                     {
                         scrollTrigger: {
@@ -554,10 +554,10 @@ document.addEventListener("DOMContentLoaded", () => {
                         rotateY: 0,
                         z: 0,
                         scale: 1,
-                        transformPerspective: 900,
-                        duration: 0.78,
-                        stagger: 0.024,
-                        ease: "back.out(1.5)"
+                        transformPerspective: 950,
+                        duration: 0.92,
+                        stagger: 0.032,
+                        ease: "elastic.out(1, 0.58)"
                     }
                 );
             }
@@ -2899,7 +2899,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ============================================================
-       3D ORBITAL PORTAL & LEVITATION — Education Section
+       3D PERSPECTIVE FLIP-UP UNFOLD — Education Section
        ============================================================ */
     function initEducation3DShowcase() {
         const eduSection = document.getElementById("education");
@@ -2909,7 +2909,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (window.gsap && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
 
-            // 1. 3D Orbital Right-Arc Entrance
             const innerItems = eduCard.querySelectorAll(
                 ".education-card-badge, .education-degree, .education-inst, .edu-short, .education-period"
             );
@@ -2918,13 +2917,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 eduCard,
                 {
                     opacity: 0,
-                    x: 240,
-                    y: 45,
-                    z: -220,
-                    rotateY: -32,
-                    rotateX: 14,
-                    scale: 0.82,
-                    transformPerspective: 1200
+                    y: 70,
+                    z: -210,
+                    rotateX: 52,
+                    scale: 0.78,
+                    transformPerspective: 1200,
+                    transformOrigin: "50% 100%"
                 },
                 {
                     scrollTrigger: {
@@ -2933,35 +2931,20 @@ document.addEventListener("DOMContentLoaded", () => {
                         toggleActions: "play none none none"
                     },
                     opacity: 1,
-                    x: 0,
                     y: 0,
                     z: 0,
-                    rotateY: 0,
                     rotateX: 0,
                     scale: 1,
-                    duration: 1.0,
-                    ease: "power3.out",
-                    onComplete: () => {
-                        // Subtle continuous 3D levitation that pauses on hover
-                        const floatTween = gsap.to(eduCard, {
-                            y: -8,
-                            rotateX: 1.6,
-                            duration: 2.8,
-                            repeat: -1,
-                            yoyo: true,
-                            ease: "sine.inOut"
-                        });
-                        eduCard.addEventListener("mouseenter", () => floatTween.pause());
-                        eduCard.addEventListener("mouseleave", () => floatTween.resume());
-                    }
+                    duration: 0.95,
+                    ease: "back.out(1.4)",
+                    clearProps: "transform"
                 }
             );
 
-            // 2. Staggered 3D inner typography reveal
             if (innerItems.length) {
                 gsap.fromTo(
                     innerItems,
-                    { opacity: 0, y: 20, z: -30 },
+                    { opacity: 0, y: 24, z: -40, rotateX: -20 },
                     {
                         scrollTrigger: {
                             trigger: eduSection,
@@ -2971,10 +2954,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         opacity: 1,
                         y: 0,
                         z: 0,
-                        duration: 0.65,
+                        rotateX: 0,
+                        duration: 0.7,
                         stagger: 0.08,
-                        delay: 0.25,
-                        ease: "back.out(1.4)"
+                        delay: 0.2,
+                        ease: "back.out(1.5)"
                     }
                 );
             }
@@ -3139,9 +3123,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 const email = "shanikashameem7@gmail.com";
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(email).then(() => {
-                        copyBtn.textContent = "✓";
+                        copyBtn.textContent = "Copied";
                         setTimeout(() => {
-                            copyBtn.textContent = "⧉";
+                            copyBtn.textContent = "Copy";
                         }, 1600);
                     });
                 }
