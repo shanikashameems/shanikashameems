@@ -7732,3 +7732,20 @@ body.hud-enabled .footer-link::after {
     .skill-detail-panel .leadership-categories-grid { grid-template-columns: 1fr !important; }
     .contact-hero-title { font-size: clamp(2.8rem, 11vw, 4rem) !important; }
 }
+
+
+/* Ensure all text inside Skills Center Modal is bright Ivory & always visible */
+.skill-detail-panel .skill-modal-body,
+.skill-detail-panel .skill-modal-body p,
+.skill-detail-panel .skill-modal-body h3,
+.skill-detail-panel .skill-modal-body span,
+.skill-detail-panel .skill-modal-body div {
+    color: #FAF8F4 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.skill-detail-panel .skill-modal-body .tech-row-label,
+.skill-detail-panel .skill-modal-body strong {
+    color: #7dd3fc !important;
+}

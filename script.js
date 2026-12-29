@@ -2998,13 +2998,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 skillPanel.innerHTML = "";
                 const clone = backEl.cloneNode(true);
-                clone.style.position = "relative";
-                clone.style.transform = "none";
-                clone.style.backfaceVisibility = "visible";
-                clone.style.padding = "0";
-                clone.style.background = "transparent";
-                clone.style.border = "none";
-                clone.style.boxShadow = "none";
+                clone.classList.remove("skill-card-back");
+                clone.classList.add("skill-modal-body");
+                clone.style.cssText =
+                    "position: relative; inset: auto; transform: none; backface-visibility: visible; " +
+                    "opacity: 1; visibility: visible; display: flex; flex-direction: column; gap: 10px; " +
+                    "width: 100%; height: auto; background: transparent; border: none; box-shadow: none; " +
+                    "padding: 0; color: #FAF8F4;";
                 skillPanel.appendChild(clone);
 
                 const hint = document.createElement("div");
