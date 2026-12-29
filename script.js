@@ -100,11 +100,12 @@ document.addEventListener("DOMContentLoaded", () => {
             
             initAboutMeScrollTrigger();
             initGSAPScrollTrigger();
-            initKineticHeadingRolls();
             initMagneticButtons();
             initCylinderCarousel();
             initGenieScroll();
             initEducation3DShowcase();
+            initSkillsCenterModal();
+            initKineticHeadingRolls();
             initTaglineChanger();
             initHeroLetter3DParallax();
             initPremiumCardMechanics();
@@ -291,10 +292,10 @@ document.addEventListener("DOMContentLoaded", () => {
             let hoverTimeout;
             let isClicked = false;
 
-            // Mouse Hover Flip (1-second delay)
+            // Mouse Hover Flip (1-second delay) — skip for skill cards (they use center modal)
             card.addEventListener("mouseenter", () => {
                 clearTimeout(hoverTimeout);
-                if (isClicked) return;
+                if (isClicked || card.classList.contains("skill-card-3d")) return;
 
                 hoverTimeout = setTimeout(() => {
                     inner.classList.add("flipped");
@@ -368,8 +369,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             });
 
-            // Click Flip (Toggle)
+            // Click Flip (Toggle) — skip for skill cards (they open center modal)
             card.addEventListener("click", (e) => {
+                if (card.classList.contains("skill-card-3d")) return;
                 if (e.target.closest("a, button, input, textarea")) return;
 
                 clearTimeout(hoverTimeout);
@@ -543,7 +545,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         scrollTrigger: {
                             trigger: heading,
                             start: "top 88%",
-                            toggleActions: "play none none none"
+                            toggleActions: "restart none none reset"
                         },
                         opacity: 1,
                         yPercent: 0,
@@ -567,7 +569,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     scrollTrigger: {
                         trigger: contactDisplayTitle,
                         start: "top 90%",
-                        toggleActions: "play none none none"
+                        toggleActions: "restart none none reset"
                     },
                     opacity: 1,
                     y: 0,
@@ -2957,6 +2959,63 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
         }
+    }
+
+    /* ============================================================
+       CENTER DETAIL MODAL — Core Skills Section
+       ============================================================ */
+    function initSkillsCenterModal() {
+        const skillCards = Array.from(document.querySelectorAll("#skills .skill-card-3d"));
+        if (!skillCards.length) return;
+
+        let skillOverlay = document.getElementById("skillDetailOverlay");
+        let skillPanel = document.getElementById("skillDetailPanel");
+        if (!skillOverlay) {
+            skillOverlay = document.createElement("div");
+            skillOverlay.id = "skillDetailOverlay";
+            skillOverlay.className = "skill-detail-overlay";
+            document.body.appendChild(skillOverlay);
+        }
+        if (!skillPanel) {
+            skillPanel = document.createElement("div");
+            skillPanel.id = "skillDetailPanel";
+            skillPanel.className = "skill-detail-panel";
+            document.body.appendChild(skillPanel);
+        }
+
+        function closeSkillModal() {
+            skillOverlay.classList.remove("active");
+            skillPanel.classList.remove("active");
+        }
+
+        skillOverlay.addEventListener("click", closeSkillModal);
+        skillPanel.addEventListener("click", closeSkillModal);
+
+        skillCards.forEach((card) => {
+            card.addEventListener("click", () => {
+                const backEl = card.querySelector(".skill-card-back");
+                if (!backEl) return;
+
+                skillPanel.innerHTML = "";
+                const clone = backEl.cloneNode(true);
+                clone.style.position = "relative";
+                clone.style.transform = "none";
+                clone.style.backfaceVisibility = "visible";
+                clone.style.padding = "0";
+                clone.style.background = "transparent";
+                clone.style.border = "none";
+                clone.style.boxShadow = "none";
+                skillPanel.appendChild(clone);
+
+                const hint = document.createElement("div");
+                hint.className = "skill-modal-hint";
+                hint.textContent = "Click anywhere to close";
+                skillPanel.appendChild(hint);
+
+                skillOverlay.classList.add("active");
+                skillPanel.classList.add("active");
+            });
+        });
     }
 
     /* ============================================================

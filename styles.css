@@ -7569,3 +7569,166 @@ body.hud-enabled .footer-link::after {
     min-height: 74px !important;
     max-height: 98px !important;
 }
+
+
+/* ============================================================
+   ACADEMIC JOURNEY SHARP BLACK CARDS + SKILLS CENTER MODAL + CONTACT +20PX
+   ============================================================ */
+/* Academic Journey: Pure Black, Sharp Corners, Ivory Text, Subtle Blue Border */
+.education-card-3d,
+.education-card-inner,
+.education-card-front,
+.education-card-back {
+    border-radius: 0 !important;
+}
+
+.education-card-front,
+.education-card-back {
+    background: #000000 !important;
+    border: 1px solid rgba(56, 123, 246, 0.48) !important;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35) !important;
+    color: #FAF8F4 !important;
+}
+
+.education-card-3d:hover .education-card-front,
+.education-card-3d:hover .education-card-back {
+    border-color: #387bf6 !important;
+    box-shadow: 0 28px 75px rgba(56, 123, 246, 0.22) !important;
+}
+
+.education-card-badge {
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: 1px solid rgba(56, 123, 246, 0.5) !important;
+    color: #FAF8F4 !important;
+}
+
+.education-degree,
+.education-inst,
+.edu-short,
+.education-period,
+.edu-back-title,
+.edu-back-desc,
+.edu-highlights-list li {
+    color: #FAF8F4 !important;
+}
+
+/* Core Skills Center Floating Detail Modal (Large Readable Typography) */
+.skill-detail-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 9920;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.skill-detail-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+.skill-detail-panel {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -44%) scale(0.92);
+    width: min(640px, 92vw);
+    max-height: 82vh;
+    background: linear-gradient(155deg, #0e1018, #06070c);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 22px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 42px rgba(56, 189, 248, 0.18);
+    padding: 34px 36px;
+    color: #FAF8F4;
+    z-index: 9921;
+    overflow-y: auto;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.skill-detail-panel.active {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+.skill-detail-panel .skill-title-back {
+    font-size: 1.55rem !important;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 10px !important;
+}
+
+.skill-detail-panel .back-divider {
+    height: 1px;
+    background: rgba(56, 189, 248, 0.35);
+    margin: 12px 0 16px !important;
+}
+
+.skill-detail-panel .skill-detailed {
+    font-size: 1.02rem !important;
+    line-height: 1.62 !important;
+    color: rgba(250, 248, 244, 0.88) !important;
+    margin: 0 0 18px !important;
+}
+
+.skill-detail-panel .leadership-categories-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+}
+
+.skill-detail-panel .lead-cat-item {
+    font-size: 0.88rem !important;
+    line-height: 1.45 !important;
+    color: rgba(250, 248, 244, 0.88) !important;
+}
+
+.skill-detail-panel .skill-tech-row {
+    padding-top: 12px !important;
+    border-top: 1px solid rgba(250, 248, 244, 0.12) !important;
+}
+
+.skill-detail-panel .tech-row-label {
+    font-size: 0.76rem !important;
+    letter-spacing: 0.1em;
+    color: #7dd3fc !important;
+}
+
+.skill-detail-panel .tech-row-values {
+    font-size: 0.94rem !important;
+    color: #FAF8F4 !important;
+    margin-top: 4px !important;
+}
+
+.skill-detail-panel .skill-modal-hint {
+    margin-top: 18px;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(56, 189, 248, 0.85);
+}
+
+/* Contact Title +20px Larger */
+.contact-hero-title {
+    font-size: clamp(4.8rem, 7.2vw, 7.6rem) !important;
+    line-height: 0.92 !important;
+    margin: 0 0 12px !important;
+}
+
+@media (max-width: 600px) {
+    .skill-detail-panel { padding: 26px 22px; }
+    .skill-detail-panel .leadership-categories-grid { grid-template-columns: 1fr !important; }
+    .contact-hero-title { font-size: clamp(2.8rem, 11vw, 4rem) !important; }
+}
