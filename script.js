@@ -2794,12 +2794,36 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        // 3D hover tilt & click-to-expand once a card is placed
+        // Center floating modal for Experience details (click anywhere on card to open, click anywhere on modal to close)
+        let expOverlay = document.getElementById("expDetailOverlay");
+        let expPanel = document.getElementById("expDetailPanel");
+        if (!expOverlay) {
+            expOverlay = document.createElement("div");
+            expOverlay.id = "expDetailOverlay";
+            expOverlay.className = "exp-detail-overlay";
+            document.body.appendChild(expOverlay);
+        }
+        if (!expPanel) {
+            expPanel = document.createElement("div");
+            expPanel.id = "expDetailPanel";
+            expPanel.className = "exp-detail-panel";
+            document.body.appendChild(expPanel);
+        }
+
+        function closeExpModal() {
+            expOverlay.classList.remove("active");
+            expPanel.classList.remove("active");
+        }
+
+        expOverlay.addEventListener("click", closeExpModal);
+        expPanel.addEventListener("click", closeExpModal);
+
+        // 3D hover tilt & click-anywhere-on-card to open center modal
         items.forEach((item) => {
             const card = item.querySelector(".genie-exp-card");
-            const front = item.querySelector(".genie-exp-front");
+            if (!card) return;
 
-            if (isDesktop && card && window.gsap) {
+            if (isDesktop && window.gsap) {
                 card.addEventListener("mousemove", (e) => {
                     if (item.dataset.placed !== "true") return;
                     const rect = card.getBoundingClientRect();
@@ -2832,27 +2856,50 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             }
 
-            if (!front) return;
-            front.addEventListener("click", () => {
+            card.addEventListener("click", () => {
                 if (item.dataset.placed !== "true") return;
-                const isOpen = item.classList.contains("genie-open");
-                items.forEach((i) => i.classList.remove("genie-open"));
-                if (!isOpen) {
-                    item.classList.add("genie-open");
-                    if (window.gsap && card) {
-                        gsap.fromTo(
-                            card,
-                            { scaleY: 0.97 },
-                            { scaleY: 1, duration: 0.4, ease: "power3.out", clearProps: "transform" }
-                        );
+                const badgeEl = item.querySelector(".exp-badge");
+                const orgEl = item.querySelector(".exp-org");
+                const expandedEl = item.querySelector(".genie-exp-expanded");
+                if (!expandedEl) return;
+
+                expPanel.innerHTML = "";
+                if (badgeEl) {
+                    const b = document.createElement("div");
+                    b.className = "exp-badge";
+                    b.textContent = badgeEl.textContent.trim();
+                    expPanel.appendChild(b);
+                }
+                const clone = expandedEl.cloneNode(true);
+                clone.style.maxHeight = "none";
+                clone.style.opacity = "1";
+                clone.style.padding = "0";
+                if (orgEl) {
+                    const orgDiv = document.createElement("div");
+                    orgDiv.className = "exp-modal-org";
+                    orgDiv.textContent = orgEl.textContent.trim();
+                    const titleEl = clone.querySelector(".exp-role-back");
+                    if (titleEl && titleEl.nextSibling) {
+                        clone.insertBefore(orgDiv, titleEl.nextSibling);
+                    } else {
+                        clone.prepend(orgDiv);
                     }
                 }
+                expPanel.appendChild(clone);
+
+                const hint = document.createElement("div");
+                hint.className = "exp-modal-hint";
+                hint.textContent = "Click anywhere to close";
+                expPanel.appendChild(hint);
+
+                expOverlay.classList.add("active");
+                expPanel.classList.add("active");
             });
         });
     }
 
     /* ============================================================
-       APPLE VISIONOS 3D MONOLITH — Education Section
+       3D ORBITAL PORTAL & LEVITATION — Education Section
        ============================================================ */
     function initEducation3DShowcase() {
         const eduSection = document.getElementById("education");
@@ -2861,34 +2908,76 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (window.gsap && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
+
+            // 1. 3D Orbital Right-Arc Entrance
+            const innerItems = eduCard.querySelectorAll(
+                ".education-card-badge, .education-degree, .education-inst, .edu-short, .education-period"
+            );
+
             gsap.fromTo(
                 eduCard,
                 {
-                    opacity: 0.15,
-                    y: 85,
+                    opacity: 0,
+                    x: 240,
+                    y: 45,
                     z: -220,
-                    rotateX: 36,
-                    rotateY: -12,
-                    scale: 0.8,
-                    transformPerspective: 1200,
-                    transformOrigin: "50% 85%"
+                    rotateY: -32,
+                    rotateX: 14,
+                    scale: 0.82,
+                    transformPerspective: 1200
                 },
                 {
                     scrollTrigger: {
-                        trigger: eduCard,
-                        start: "top 92%",
-                        end: "center 56%",
-                        scrub: 0.7
+                        trigger: eduSection,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
                     },
                     opacity: 1,
+                    x: 0,
                     y: 0,
                     z: 0,
-                    rotateX: 0,
                     rotateY: 0,
+                    rotateX: 0,
                     scale: 1,
-                    ease: "power2.out"
+                    duration: 1.0,
+                    ease: "power3.out",
+                    onComplete: () => {
+                        // Subtle continuous 3D levitation that pauses on hover
+                        const floatTween = gsap.to(eduCard, {
+                            y: -8,
+                            rotateX: 1.6,
+                            duration: 2.8,
+                            repeat: -1,
+                            yoyo: true,
+                            ease: "sine.inOut"
+                        });
+                        eduCard.addEventListener("mouseenter", () => floatTween.pause());
+                        eduCard.addEventListener("mouseleave", () => floatTween.resume());
+                    }
                 }
             );
+
+            // 2. Staggered 3D inner typography reveal
+            if (innerItems.length) {
+                gsap.fromTo(
+                    innerItems,
+                    { opacity: 0, y: 20, z: -30 },
+                    {
+                        scrollTrigger: {
+                            trigger: eduSection,
+                            start: "top 78%",
+                            toggleActions: "play none none none"
+                        },
+                        opacity: 1,
+                        y: 0,
+                        z: 0,
+                        duration: 0.65,
+                        stagger: 0.08,
+                        delay: 0.25,
+                        ease: "back.out(1.4)"
+                    }
+                );
+            }
         }
     }
 
