@@ -523,24 +523,21 @@ document.addEventListener("DOMContentLoaded", () => {
             heading.dataset.rolled = "true";
             heading.setAttribute("aria-label", rawText);
 
-            // Split text into words, then characters
+            // Split text into neat masked words that pop up cleanly on screen entry
             const words = rawText.split(" ");
             heading.innerHTML = words.map(word => {
-                const chars = word.split("").map(ch => `<span class="roll-char">${ch}</span>`).join("");
-                return `<span class="roll-word">${chars}</span>`;
-            }).join("&nbsp;");
+                return `<span class="roll-word"><span class="roll-word-inner">${word}</span></span>`;
+            }).join(" ");
 
-            const charSpans = heading.querySelectorAll(".roll-char");
+            const wordInners = heading.querySelectorAll(".roll-word-inner");
             if (typeof gsap !== "undefined") {
-                gsap.fromTo(charSpans, 
+                gsap.fromTo(
+                    wordInners,
                     {
                         opacity: 0,
-                        y: 48,
-                        rotateX: -115,
-                        rotateY: 28,
-                        z: -90,
-                        scale: 0.65,
-                        transformPerspective: 950
+                        yPercent: 115,
+                        rotateX: -32,
+                        transformPerspective: 900
                     },
                     {
                         scrollTrigger: {
@@ -549,15 +546,12 @@ document.addEventListener("DOMContentLoaded", () => {
                             toggleActions: "play none none none"
                         },
                         opacity: 1,
-                        y: 0,
+                        yPercent: 0,
                         rotateX: 0,
-                        rotateY: 0,
-                        z: 0,
-                        scale: 1,
-                        transformPerspective: 950,
-                        duration: 0.92,
-                        stagger: 0.032,
-                        ease: "elastic.out(1, 0.58)"
+                        transformPerspective: 900,
+                        duration: 0.85,
+                        stagger: 0.08,
+                        ease: "power4.out"
                     }
                 );
             }

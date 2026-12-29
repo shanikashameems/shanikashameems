@@ -7451,3 +7451,121 @@ body.hud-enabled .footer-link::after {
     padding: 3px 8px;
     border-radius: 6px;
 }
+
+
+/* ============================================================
+   FINAL POLISH: CERT FONTS, HUMANE BLUE EDU, BIGGER CONTACT + MASKED WORD TITLES
+   ============================================================ */
+/* Neat Masked Word Pop-up */
+.roll-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    perspective: 900px;
+}
+
+.roll-word-inner {
+    display: inline-block;
+    transform-origin: 50% 100%;
+    will-change: transform, opacity;
+}
+
+/* Larger Certification Fonts (Still 1-Screen) */
+@media (min-width: 1100px) {
+    .connect-section {
+        padding: 18px 0 !important;
+    }
+
+    .connect-section .cert-card-static {
+        padding: 13px 15px !important;
+    }
+
+    .connect-section .cert-title {
+        font-size: 0.98rem !important;
+        line-height: 1.24 !important;
+    }
+
+    .connect-section .cert-issuer {
+        font-size: 0.68rem !important;
+    }
+
+    .connect-section .cert-topics {
+        font-size: 0.78rem !important;
+        line-height: 1.32 !important;
+    }
+
+    .connect-section .timeline-closing {
+        margin-top: 14px !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* Education — Richer Humane Sapphire/Cobalt Blue */
+.education-card-front,
+.education-card-back {
+    background: linear-gradient(145deg, rgba(16, 30, 62, 0.96) 0%, rgba(11, 19, 40, 0.98) 52%, rgba(22, 48, 96, 0.93) 100%) !important;
+    border: 1px solid rgba(96, 165, 250, 0.42) !important;
+    box-shadow: 0 26px 70px rgba(15, 35, 80, 0.34), 0 0 46px rgba(56, 123, 246, 0.22), inset 0 1px 0 rgba(147, 197, 253, 0.28) !important;
+}
+
+.education-card-3d:hover .education-card-front,
+.education-card-3d:hover .education-card-back {
+    border-color: rgba(147, 197, 253, 0.72) !important;
+    box-shadow: 0 32px 85px rgba(15, 42, 96, 0.42), 0 0 60px rgba(59, 130, 246, 0.32), inset 0 1px 0 rgba(191, 219, 254, 0.36) !important;
+}
+
+.education-card-badge {
+    background: rgba(56, 123, 246, 0.24) !important;
+    border: 1px solid rgba(125, 211, 252, 0.48) !important;
+    color: #dbeafe !important;
+}
+
+.education-inst {
+    color: #93c5fd !important;
+}
+
+/* Contact — +25px Larger Left Title & Single-Screen Fit */
+.contact-split-section {
+    padding: 18px 0 !important;
+}
+
+.contact-status-pill {
+    padding: 4px 12px;
+    font-size: 0.72rem;
+}
+
+.contact-hero-title {
+    font-size: clamp(4.1rem, 6.2vw, 6.3rem) !important;
+    line-height: 0.94 !important;
+    margin: 10px 0 10px !important;
+}
+
+.contact-split-desc {
+    font-size: 0.94rem !important;
+    margin: 0 0 14px !important;
+}
+
+.direct-contacts-row {
+    gap: 6px !important;
+}
+
+.direct-contact-card {
+    padding: 8px 14px !important;
+}
+
+.contact-dark-card {
+    padding: 20px 24px !important;
+}
+
+.contact-intent-tabs {
+    margin-bottom: 14px;
+}
+
+.contact-dark-form {
+    gap: 11px;
+}
+
+.dark-field-textarea {
+    min-height: 74px !important;
+    max-height: 98px !important;
+}
