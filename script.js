@@ -2719,104 +2719,89 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ============================================================
-       GSAP SCROLLTRIGGER 3D TIMELINE — Experience Section
+       HORIZONTAL RIGHT-TO-LEFT SEQUENTIAL PLACEMENT — Experience
        ============================================================ */
     function initGenieScroll() {
-        const track = document.getElementById("genieExpTrack");
-        const items = document.querySelectorAll(".genie-exp-item");
-        if (!items.length) return;
+        const expSection = document.getElementById("experience");
+        const items = Array.from(document.querySelectorAll(".genie-exp-item"));
+        if (!expSection || !items.length) return;
 
-        const progressLine = document.getElementById("genieTimelineProgress");
+        const N = items.length;
+        const isDesktop = !window.matchMedia("(max-width: 900px)").matches && !("ontouchstart" in window);
+        const usePinnedHorizontal = window.innerWidth >= 768;
+
+        function applySequenceProgress(p) {
+            const startOffset = window.innerWidth + 120;
+            items.forEach((item, i) => {
+                const segStart = i * 0.18;
+                const segSpan = 0.24;
+                const rawT = Math.max(0, Math.min(1, (p - segStart) / segSpan));
+                const eased = 1 - Math.pow(1 - rawT, 3);
+                const x = (1 - eased) * startOffset;
+                const rotY = (1 - eased) * 16;
+                const op = rawT <= 0 ? 0 : Math.min(1, rawT * 2.5);
+
+                item.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) perspective(1100px) rotateY(${rotY.toFixed(2)}deg)`;
+                item.style.opacity = op.toFixed(3);
+                item.dataset.placed = rawT >= 0.92 ? "true" : "false";
+                item.classList.toggle("is-revealed", rawT >= 0.92);
+            });
+        }
 
         if (window.gsap && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
 
-            // 1. Scrubbed vertical glowing timeline spine
-            if (progressLine && track) {
-                gsap.fromTo(
-                    progressLine,
-                    { scaleY: 0 },
-                    {
-                        scaleY: 1,
-                        ease: "none",
-                        scrollTrigger: {
-                            trigger: track,
-                            start: "top 76%",
-                            end: "bottom 72%",
-                            scrub: 0.5
+            if (usePinnedHorizontal) {
+                applySequenceProgress(0);
+                ScrollTrigger.create({
+                    trigger: expSection,
+                    start: "top top",
+                    end: "+=1900",
+                    pin: true,
+                    scrub: 0.65,
+                    anticipatePin: 1,
+                    onUpdate: (self) => applySequenceProgress(self.progress)
+                });
+            } else {
+                // Mobile: each card slides in from the right end as you scroll to it
+                items.forEach((item) => {
+                    gsap.fromTo(
+                        item,
+                        { opacity: 0, x: 140 },
+                        {
+                            scrollTrigger: {
+                                trigger: item,
+                                start: "top 88%",
+                                toggleActions: "play none none none",
+                                onEnter: () => {
+                                    item.dataset.placed = "true";
+                                    item.classList.add("is-revealed");
+                                }
+                            },
+                            opacity: 1,
+                            x: 0,
+                            duration: 0.65,
+                            ease: "power3.out",
+                            clearProps: "transform"
                         }
-                    }
-                );
+                    );
+                });
             }
-
-            // 2. Scroll-scrubbed Apple 3D Hinge-Door & Cover-Flow Depth Sweep
-            items.forEach((item, index) => {
-                const card = item.querySelector(".genie-exp-card");
-                if (!card) return;
-
-                const dir = index % 2 === 0 ? -1 : 1;
-
-                gsap.fromTo(
-                    card,
-                    {
-                        opacity: 0.15,
-                        x: dir * 48,
-                        y: 45,
-                        z: -170,
-                        rotateY: dir * -26,
-                        rotateX: 16,
-                        scale: 0.86,
-                        transformPerspective: 1200,
-                        transformOrigin: dir < 0 ? "left center" : "right center"
-                    },
-                    {
-                        scrollTrigger: {
-                            trigger: item,
-                            start: "top 94%",
-                            end: "top 46%",
-                            scrub: 0.6,
-                            onEnter: () => item.classList.add("is-revealed"),
-                            onLeaveBack: () => item.classList.remove("is-revealed")
-                        },
-                        opacity: 1,
-                        x: 0,
-                        y: 0,
-                        z: 0,
-                        rotateY: 0,
-                        rotateX: 0,
-                        scale: 1,
-                        ease: "power2.out"
-                    }
-                );
-            });
         } else {
-            items.forEach((item) => item.classList.add("is-revealed"));
+            items.forEach((item) => {
+                item.dataset.placed = "true";
+                item.classList.add("is-revealed");
+            });
         }
 
-        // Safety net: never leave cards hidden
-        setTimeout(() => {
-            items.forEach((item) => {
-                const card = item.querySelector(".genie-exp-card");
-                if (card && parseFloat(window.getComputedStyle(card).opacity) === 0) {
-                    item.classList.add("is-revealed");
-                    if (window.gsap) {
-                        gsap.to(card, { opacity: 1, y: 0, z: 0, rotateX: 0, rotateY: 0, scale: 1, duration: 0.6, ease: "power2.out", clearProps: "transform" });
-                    } else {
-                        card.style.opacity = "1";
-                    }
-                }
-            });
-        }, 2500);
-
-        // 3. Apple-like 3D hover tilt & click-to-expand elastic bounce
-        const isDesktop = !window.matchMedia("(max-width: 900px)").matches && !("ontouchstart" in window);
-
+        // 3D hover tilt & click-to-expand once a card is placed
         items.forEach((item) => {
             const card = item.querySelector(".genie-exp-card");
             const front = item.querySelector(".genie-exp-front");
 
             if (isDesktop && card && window.gsap) {
                 card.addEventListener("mousemove", (e) => {
+                    if (item.dataset.placed !== "true") return;
                     const rect = card.getBoundingClientRect();
                     const x = e.clientX - rect.left;
                     const y = e.clientY - rect.top;
@@ -2825,9 +2810,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     const xc = x / rect.width - 0.5;
                     const yc = y / rect.height - 0.5;
                     gsap.to(card, {
-                        rotateX: -yc * 9,
-                        rotateY: xc * 9,
-                        z: 18,
+                        rotateX: -yc * 8,
+                        rotateY: xc * 8,
+                        z: 14,
                         transformPerspective: 1100,
                         duration: 0.25,
                         ease: "power2.out",
@@ -2840,7 +2825,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         rotateX: 0,
                         rotateY: 0,
                         z: 0,
-                        duration: 0.55,
+                        duration: 0.5,
                         ease: "power3.out",
                         overwrite: "auto"
                     });
@@ -2849,6 +2834,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!front) return;
             front.addEventListener("click", () => {
+                if (item.dataset.placed !== "true") return;
                 const isOpen = item.classList.contains("genie-open");
                 items.forEach((i) => i.classList.remove("genie-open"));
                 if (!isOpen) {
@@ -2856,8 +2842,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (window.gsap && card) {
                         gsap.fromTo(
                             card,
-                            { scaleX: 0.96, rotateX: -3 },
-                            { scaleX: 1, rotateX: 0, duration: 0.48, ease: "elastic.out(1, 0.5)", clearProps: "transform" }
+                            { scaleY: 0.97 },
+                            { scaleY: 1, duration: 0.4, ease: "power3.out", clearProps: "transform" }
                         );
                     }
                 }
